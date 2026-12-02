@@ -870,31 +870,53 @@ def redes(request):
 
 def login_view(request):
     """
-    Página de inicio de sesión de MotoVerse.
+    Página de inicio de sesión y registro de MotoVerse.
     Template: templates/login.html
     URL: /login/
     """
-    from .db_sqlite import save_or_verify_user
+    from .db_sqlite import register_user, verify_user
 
     context = {
         'page_title': 'Iniciar Sesión',
+        'active_tab': 'login',
     }
 
     if request.method == 'POST':
+        action = request.POST.get('action', 'login')
         email = request.POST.get('email', '').strip()
         password = request.POST.get('password', '')
-        remember = request.POST.get('remember') == 'on'
         context['email'] = email
 
-        if not email or len(password) < 8:
-            context['error'] = 'Ingresa un correo válido y una contraseña de al menos 8 caracteres.'
-        else:
-            ok, message = save_or_verify_user(email, password, remember)
-            if ok:
-                request.session['user_email'] = email.lower()
-                context['success'] = message
+        if action == 'register':
+            confirm_password = request.POST.get('confirm_password', '')
+            if '@' not in email or not email.lower().endswith('.com'):
+                context['error'] = 'El correo debe contener "@" y terminar en ".com".'
+                context['active_tab'] = 'register'
+            elif not email or len(password) < 8:
+                context['error'] = 'Ingresa un correo válido y una contraseña de al menos 8 caracteres.'
+                context['active_tab'] = 'register'
+            elif password != confirm_password:
+                context['error'] = 'Las contraseñas no coinciden.'
+                context['active_tab'] = 'register'
             else:
-                context['error'] = message
+                ok, message = register_user(email, password)
+                if ok:
+                    context['success'] = message
+                    context['active_tab'] = 'login'
+                else:
+                    context['error'] = message
+                    context['active_tab'] = 'register'
+        else:
+            remember = request.POST.get('remember') == 'on'
+            if not email or len(password) < 8:
+                context['error'] = 'Ingresa un correo válido y una contraseña de al menos 8 caracteres.'
+            else:
+                ok, message = verify_user(email, password, remember)
+                if ok:
+                    request.session['user_email'] = email.lower()
+                    context['success'] = message
+                else:
+                    context['error'] = message
 
     return render(request, 'login.html', context)
 

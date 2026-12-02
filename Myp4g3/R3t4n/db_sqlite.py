@@ -104,6 +104,55 @@ def save_or_verify_user(email: str, password: str, remember: bool = False) -> tu
         return True, f"¡Bienvenido de vuelta, {email_norm}!"
 
 
+def register_user(email: str, password: str) -> tuple[bool, str]:
+    """Registra una nueva cuenta en usuarios_login dentro de db.sqlite3."""
+    init_db()
+    email_norm = email.strip().lower()
+
+    with get_connection() as conn:
+        existing = conn.execute(
+            "SELECT id FROM usuarios_login WHERE email = ?",
+            (email_norm,),
+        ).fetchone()
+
+        if existing is not None:
+            return False, "Este correo ya está registrado."
+
+        password_hash = _hash_password(password)
+        conn.execute(
+            "INSERT INTO usuarios_login (email, password_hash, remember) VALUES (?, ?, 0)",
+            (email_norm, password_hash),
+        )
+        conn.commit()
+        return True, f"Cuenta creada para {email_norm}. Ya puedes iniciar sesión."
+
+
+def verify_user(email: str, password: str, remember: bool = False) -> tuple[bool, str]:
+    """Valida un usuario existente contra db.sqlite3."""
+    init_db()
+    email_norm = email.strip().lower()
+    remember_int = 1 if remember else 0
+
+    with get_connection() as conn:
+        row = conn.execute(
+            "SELECT id, password_hash FROM usuarios_login WHERE email = ?",
+            (email_norm,),
+        ).fetchone()
+
+        if row is None:
+            return False, "No existe una cuenta con ese correo. Crea una cuenta primero."
+
+        if not _verify_password(password, row["password_hash"]):
+            return False, "Contraseña incorrecta para este correo."
+
+        conn.execute(
+            "UPDATE usuarios_login SET remember = ? WHERE id = ?",
+            (remember_int, row["id"]),
+        )
+        conn.commit()
+        return True, f"¡Bienvenido de vuelta, {email_norm}!"
+
+
 def toggle_favorito(user_email: str, moto_slug: str) -> bool:
     """Agrega o quita una moto de favoritos para el usuario. Retorna True si quedó en favoritos."""
     init_db()

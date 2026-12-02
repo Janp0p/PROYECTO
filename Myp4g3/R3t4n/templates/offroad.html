@@ -66,6 +66,49 @@
       <h2 class="section__title">Catálogo <span class="highlight">Offroad</span></h2>
     </div>
 
+    <div class="offroad-filters" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end;justify-content:center;margin-bottom:2rem;padding:1rem 1.25rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;">
+      <div style="display:flex;flex-direction:column;gap:.35rem;min-width:190px;">
+        <label for="filter-speed" style="font-size:.82rem;color:var(--color-muted);text-transform:uppercase;letter-spacing:.05em;">Velocidad máxima</label>
+        <select id="filter-speed" style="padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,0.14);background:#12131a;color:var(--color-text);font-size:.9rem;">
+          <option value="all">Todas</option>
+          <option value="fast">Alta (≥ 140 km/h)</option>
+          <option value="medium">Media (100 - 139 km/h)</option>
+          <option value="low">Baja (&lt; 100 km/h)</option>
+        </select>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:.35rem;min-width:210px;">
+        <label for="filter-cost" style="font-size:.82rem;color:var(--color-muted);text-transform:uppercase;letter-spacing:.05em;">Costo (GTA$)</label>
+        <select id="filter-cost" style="padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,0.14);background:#12131a;color:var(--color-text);font-size:.9rem;">
+          <option value="all">Todos</option>
+          <option value="low">Hasta GTA$ 500,000</option>
+          <option value="mid">GTA$ 500,001 - 1,500,000</option>
+          <option value="high">Más de GTA$ 1,500,000</option>
+        </select>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:.35rem;min-width:190px;">
+        <label for="filter-brand" style="font-size:.82rem;color:var(--color-muted);text-transform:uppercase;letter-spacing:.05em;">Marca</label>
+        <select id="filter-brand" style="padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,0.14);background:#12131a;color:var(--color-text);font-size:.9rem;">
+          <option value="all">Todas</option>
+        </select>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:.35rem;min-width:210px;">
+        <label for="filter-store" style="font-size:.82rem;color:var(--color-muted);text-transform:uppercase;letter-spacing:.05em;">Dónde comprar</label>
+        <select id="filter-store" style="padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,0.14);background:#12131a;color:var(--color-text);font-size:.9rem;">
+          <option value="all">Todas las tiendas</option>
+          <option value="southern">Southern San Andreas</option>
+          <option value="legendary">Legendary Motorsport</option>
+          <option value="warstock">Warstock Cache &amp; Carry</option>
+        </select>
+      </div>
+
+      <button type="button" id="filter-reset" class="btn btn--outline" style="padding:.55rem 1rem;font-size:.88rem;">
+        Limpiar filtros
+      </button>
+    </div>
+
     <div class="bikes-grid">
 
       <!-- Nagasaki Outlaw -->
@@ -216,6 +259,90 @@
     </div>
   </div>
 </section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const speedSelect = document.getElementById("filter-speed");
+  const costSelect = document.getElementById("filter-cost");
+  const brandSelect = document.getElementById("filter-brand");
+  const storeSelect = document.getElementById("filter-store");
+  const resetBtn = document.getElementById("filter-reset");
+  const cards = Array.from(document.querySelectorAll(".bikes-grid .bike-card"));
+
+  function parseBrand(card) {
+    const catEl = card.querySelector(".bike-card__category");
+    if (!catEl) return "";
+    return catEl.textContent.split("·")[0].trim();
+  }
+
+  const brands = Array.from(new Set(cards.map(parseBrand).filter(Boolean))).sort();
+  brands.forEach((brand) => {
+    const opt = document.createElement("option");
+    opt.value = brand;
+    opt.textContent = brand;
+    brandSelect.appendChild(opt);
+  });
+
+  function parsePrice(card) {
+    const priceEl = card.querySelector(".bike-card__price");
+    if (!priceEl) return 0;
+    const digits = priceEl.textContent.replace(/[^0-9]/g, "");
+    return parseInt(digits, 10) || 0;
+  }
+
+  function parseSpeed(card) {
+    if (card.dataset.speed) {
+      return parseInt(card.dataset.speed, 10) || 0;
+    }
+    const text = card.textContent;
+    const match = text.match(/(\d+)\s*km\/h/i);
+    return match ? parseInt(match[1], 10) : null;
+  }
+
+  function applyFilters() {
+    const speedVal = speedSelect.value;
+    const costVal = costSelect.value;
+    const brandVal = brandSelect.value;
+    const storeVal = storeSelect.value;
+
+    cards.forEach((card) => {
+      const price = parsePrice(card);
+      const speed = parseSpeed(card);
+      const brand = parseBrand(card);
+      const storeText = (card.dataset.store || card.textContent).toLowerCase();
+
+      let matchCost = true;
+      if (costVal === "low") matchCost = price <= 500000;
+      else if (costVal === "mid") matchCost = price > 500000 && price <= 1500000;
+      else if (costVal === "high") matchCost = price > 1500000;
+
+      let matchSpeed = true;
+      if (speedVal !== "all" && speed !== null) {
+        if (speedVal === "fast") matchSpeed = speed >= 140;
+        else if (speedVal === "medium") matchSpeed = speed >= 100 && speed < 140;
+        else if (speedVal === "low") matchSpeed = speed < 100;
+      }
+
+      const matchBrand = brandVal === "all" || brand === brandVal;
+      const matchStore = storeVal === "all" || storeText.includes(storeVal);
+
+      card.style.display = matchCost && matchSpeed && matchBrand && matchStore ? "" : "none";
+    });
+  }
+
+  speedSelect.addEventListener("change", applyFilters);
+  costSelect.addEventListener("change", applyFilters);
+  brandSelect.addEventListener("change", applyFilters);
+  storeSelect.addEventListener("change", applyFilters);
+  resetBtn.addEventListener("click", function () {
+    speedSelect.value = "all";
+    costSelect.value = "all";
+    brandSelect.value = "all";
+    storeSelect.value = "all";
+    applyFilters();
+  });
+});
+</script>
 
 {% endblock %}
 

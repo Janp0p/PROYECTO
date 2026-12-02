@@ -8,11 +8,34 @@
 </head>
 <body>
   <main class="page-wrapper">
-    <section class="login-section" aria-labelledby="login-heading">
+    <section id="login-section" class="login-section" aria-labelledby="login-heading">
       <header class="login-header">
-        <h1 id="login-heading">Iniciar sesión</h1>
-        <p class="login-subtitle">Accede a tu cuenta para continuar</p>
+        <h1 id="login-heading">Iniciar sesión o crear cuenta</h1>
+        <p class="login-subtitle" id="auth-subtitle">Accede a tu cuenta para continuar</p>
       </header>
+
+      <div class="auth-tabs" role="tablist" aria-label="Opciones de acceso">
+        <button
+          type="button"
+          id="tab-login"
+          class="auth-tab is-active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="login-form"
+        >
+          Iniciar sesión
+        </button>
+        <button
+          type="button"
+          id="tab-register"
+          class="auth-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="register-form"
+        >
+          Crear cuenta
+        </button>
+      </div>
 
       <form id="login-form" class="login-form" novalidate>
         <div class="form-group">
@@ -68,7 +91,123 @@
         <button type="submit" id="submit-btn" class="submit-btn">
           Entrar
         </button>
+
+        <p class="auth-switch">
+          ¿No tienes una cuenta?
+          <button type="button" id="go-to-register" class="auth-link-btn">Crear cuenta</button>
+        </p>
       </form>
+
+      <form id="register-form" class="login-form" novalidate hidden>
+        <div class="form-group">
+          <label for="reg-name">Nombre completo</label>
+          <input
+            type="text"
+            id="reg-name"
+            name="reg-name"
+            autocomplete="name"
+            placeholder="Tu nombre"
+            required
+          />
+          <span class="field-error" id="reg-name-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">Correo electrónico</label>
+          <input
+            type="email"
+            id="reg-email"
+            name="reg-email"
+            autocomplete="email"
+            placeholder="nombre@ejemplo.com"
+            required
+          />
+          <span class="field-error" id="reg-email-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password">Contraseña</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="reg-password"
+              name="reg-password"
+              autocomplete="new-password"
+              placeholder="••••••••"
+              minlength="8"
+              required
+            />
+            <button
+              type="button"
+              id="reg-toggle-password"
+              class="toggle-password"
+              aria-label="Mostrar contraseña"
+              aria-pressed="false"
+            >
+              Mostrar
+            </button>
+          </div>
+          <span class="field-error" id="reg-password-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-confirm-password">Confirmar contraseña</label>
+          <input
+            type="password"
+            id="reg-confirm-password"
+            name="reg-confirm-password"
+            autocomplete="new-password"
+            placeholder="••••••••"
+            minlength="8"
+            required
+          />
+          <span class="field-error" id="reg-confirm-password-error" aria-live="polite"></span>
+        </div>
+
+        <div id="reg-form-status" class="form-status" role="status" aria-live="polite"></div>
+
+        <button type="submit" id="reg-submit-btn" class="submit-btn">
+          Crear cuenta
+        </button>
+
+        <p class="auth-switch">
+          ¿Ya tienes una cuenta?
+          <button type="button" id="go-to-login" class="auth-link-btn">Iniciar sesión</button>
+        </p>
+      </form>
+    </section>
+
+    <section
+      id="comparisons-section"
+      class="comparisons-section"
+      aria-labelledby="comparisons-heading"
+      hidden
+    >
+      <header class="comparisons-header">
+        <div>
+          <h1 id="comparisons-heading">Comparaciones de vehículos</h1>
+          <p class="login-subtitle">
+            Sesión iniciada como <strong id="user-email-display"></strong>
+          </p>
+        </div>
+        <button type="button" id="logout-btn" class="logout-btn">
+          Cerrar sesión
+        </button>
+      </header>
+
+      <div class="vehicle-selectors">
+        <div class="form-group">
+          <label for="vehicle-a">Vehículo 1</label>
+          <select id="vehicle-a" name="vehicle-a"></select>
+        </div>
+        <div class="vs-badge" aria-hidden="true">VS</div>
+        <div class="form-group">
+          <label for="vehicle-b">Vehículo 2</label>
+          <select id="vehicle-b" name="vehicle-b"></select>
+        </div>
+      </div>
+
+      <div id="comparison-result" class="comparison-result" aria-live="polite"></div>
     </section>
   </main>
 
