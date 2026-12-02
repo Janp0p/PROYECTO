@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Redes Sociales — MotoVerse GTA{% endblock %}
+
+{% block content %}
+
+<div style="padding-top:100px;"></div>
+
+<!-- Header -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__header">
+      <span class="section__label">Síguenos</span>
+      <h1 class="section__title">
+        Redes <span class="highlight">Sociales</span>
+      </h1>
+      <div class="glow-line glow-line--center"></div>
+      <p class="section__desc">
+        Únete a la comunidad MotoVerse. Comparte tus motos favoritas, guías y clips épicos de GTA Online.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Cards de redes -->
+<section class="section">
+  <div class="container">
+
+    <div class="social-grid">
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/rockstargames/"
+         target="_blank" rel="noopener noreferrer"
+         class="social-card reveal"
+         style="border-color:#E1306C20;">
+        <!-- ── Cambia el href con tu usuario real de Instagram ── -->
+        <span class="social-card__icon" style="color:#E1306C;">📸</span>
+        <div class="social-card__name">Instagram</div>
+        <div class="social-card__handle">Cuenta de rockstargames</div>
+        <div style="margin-top:1rem;">
+          <span class="badge badge--red">Fotos &amp; Stories</span>
+        </div>
+        <div style="margin-top:1rem;color:var(--color-muted);font-size:.82rem;line-height:1.5;">
+          Capturas exclusivas, builds de motos y contenido detrás de escenas.
+        </div>
+      </a>
+
+      <!-- YouTube -->
+      <a href="https://www.youtube.com/@Jan_pop"
+         target="_blank" rel="noopener noreferrer"
+         class="social-card reveal reveal-delay-1"
+         style="border-color:#FF000020;">
+        <!-- ── Cambia el href con tu canal de YouTube ── -->
+        <span class="social-card__icon" style="color:#FF0000;">▶️</span>
+        <div class="social-card__name">YouTube</div>
+        <div class="social-card__handle">Canal_de_Motos_GTAONLINE</div>
+        <div style="margin-top:1rem;">
+          <span class="badge badge--red">Videos &amp; Guías</span>
+        </div>
+        <div style="margin-top:1rem;color:var(--color-muted);font-size:.82rem;line-height:1.5;">
+          Comparativas en video, guías de compra y highlights de carreras.
+        </div>
+      </a>
+
+      <!-- TikTok -->
+      <a href="https://www.tiktok.com/@rockstargames"
+         target="_blank" rel="noopener noreferrer"
+         class="social-card reveal reveal-delay-2"
+         style="border-color:#69C9D020;">
+        <!-- ── Cambia el href con tu usuario de TikTok ── -->
+        <span class="social-card__icon" style="color:#69C9D0;">🎵</span>
+        <div class="social-card__name">TikTok</div>
+        <div class="social-card__handle">Rockstar_Games</div>
+        <div style="margin-top:1rem;">
+          <span class="badge badge--gold">Clips &amp; Trends</span>
+        </div>
+        <div style="margin-top:1rem;color:var(--color-muted);font-size:.82rem;line-height:1.5;">
+          Los mejores clips de motos en GTA Online, stunts y crashes épicos.
+        </div>
+      </a>
+
+      <!-- Twitter / X -->
+      <a href="https://x.com/RockstarGames"
+         target="_blank" rel="noopener noreferrer"
+         class="social-card reveal reveal-delay-3"
+         style="border-color:#1DA1F220;">
+        <!-- ── Cambia el href con tu cuenta de Twitter/X ── -->
+        <span class="social-card__icon" style="color:#1DA1F2;">𝕏</span>
+        <div class="social-card__name">Twitter / X</div>
+        <div class="social-card__handle">Noticias_GTA</div>
+        <div style="margin-top:1rem;">
+          <span class="badge badge--muted">Noticias &amp; Updates</span>
+        </div>
+        <div style="margin-top:1rem;color:var(--color-muted);font-size:.82rem;line-height:1.5;">
+          Últimas noticias de GTA Online, nuevas motos y actualizaciones de Rockstar.
+        </div>
+      </a>
+
+      <!-- Discord -->
+      <a href="https://discord.gg/TU_SERVIDOR"
+         target="_blank" rel="noopener noreferrer"
+         class="social-card reveal reveal-delay-1"
+         style="border-color:#5865F220;">
+        <!-- ── Cambia el href con tu servidor de Discord ── -->
+        <span class="social-card__icon" style="color:#5865F2;">💬</span>
+        <div class="social-card__name">Discord</div>
+        <div class="social-card__handle">MotoVerse Server</div>
+        <div style="margin-top:1rem;">
+          <span class="badge badge--gold">Comunidad</span>
+        </div>
+        <div style="margin-top:1rem;color:var(--color-muted);font-size:.82rem;line-height:1.5;">
+          Únete a nuestra comunidad. Carreras organizadas, intercambio de builds y más.
+        </div>
+      </a>
+
+      <!-- Twitch -->
+      <a href="https://twitch.tv/"
+         target="_blank" rel="noopener noreferrer"
+         class="social-card reveal reveal-delay-2"
+         style="border-color:#9146FF20;">
+        <!-- ── Cambia el href con tu canal de Twitch ── -->
+        <span class="social-card__icon" style="color:#9146FF;">🎮</span>
+        <div class="social-card__name">Twitch</div>
+        <div class="social-card__handle">Canal_Motoverse</div>
+        <div style="margin-top:1rem;">
+          <span class="badge badge--red">Streams en vivo</span>
+        </div>
+        <div style="margin-top:1rem;color:var(--color-muted);font-size:.82rem;line-height:1.5;">
+          Streams en vivo de carreras de motos, preventa y eventos especiales.
+        </div>
+      </a>
+
+    </div><!-- /social-grid -->
+
+    <!-- Instrucciones de personalización -->
+    <div style="margin-top:3rem;background:var(--color-surface2);border:1px solid var(--color-border);
+                border-left:3px solid var(--color-primary);border-radius:var(--radius);
+                padding:1.5rem 2rem;">
+      <h4 style="font-family:var(--font-title);font-size:.9rem;text-transform:uppercase;
+                 letter-spacing:.1em;color:var(--color-primary);margin-bottom:.8rem;">
+        <i class="ri-settings-3-line"></i> Personalizar tus redes
+      </h4>
+      <p style="color:var(--color-muted);font-size:.9rem;line-height:1.7;">
+        Para añadir tus propios usuarios, edita el template
+        <code style="background:rgba(255,255,255,.08);padding:.1rem .4rem;border-radius:3px;">
+          R3t4n/templates/redes.html
+        </code>
+        y cambia los atributos <code>href</code> y los textos <code>@TU_USUARIO</code>
+        en cada tarjeta. Puedes añadir o eliminar tarjetas según necesites.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Hashtag / CTA comunidad -->
+<section class="section section--alt" style="text-align:center;">
+  <div class="container" style="max-width:600px;">
+    <h2 class="section__title">
+      Usa el hashtag <span class="highlight">#MotoVerseGTA</span>
+    </h2>
+    <p style="color:var(--color-muted);margin-top:.8rem;line-height:1.7;">
+      Comparte tus mejores momentos en GTA Online con motos usando nuestro hashtag.
+      Los mejores clips aparecerán en nuestra página principal.
+    </p>
+  </div>
+</section>
+
+{% endblock %}
+

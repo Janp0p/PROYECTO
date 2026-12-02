@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Preventa — MotoVerse GTA{% endblock %}
+
+{% block content %}
+
+<div style="padding-top:100px;"></div>
+
+<!-- Hero Preventa -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="presale-hero">
+      <span class="hero__badge">Oferta Limitada · Reserva tu moto</span>
+      <h1 class="section__title" style="margin-top:.8rem;">
+        Preventa <span class="highlight">Exclusiva</span>
+      </h1>
+      <div class="glow-line glow-line--center"></div>
+      <p class="section__desc" style="margin-top:1rem;">
+        Reserva las motocicletas más esperadas de GTA Online con precios especiales de lanzamiento.
+        La preventa cierra cuando se agoten los cupos.
+      </p>
+
+      <!-- Countdown -->
+      <div class="presale-countdown" id="countdown" style="margin-top:2rem;">
+        <!-- Renderizado por JS (main.js) — verás los valores al cargar -->
+        <div class="countdown-unit">
+          <span class="countdown-unit__num">--</span>
+          <span class="countdown-unit__label">Días</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-unit__num">--</span>
+          <span class="countdown-unit__label">Horas</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-unit__num">--</span>
+          <span class="countdown-unit__label">Min</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-unit__num">--</span>
+          <span class="countdown-unit__label">Seg</span>
+        </div>
+      </div>
+
+      <p style="color:var(--color-muted);font-size:.82rem;margin-top:.8rem;">
+        * Fecha límite: 1 de enero de 2027 (modifica en <code>static/js/main.js</code>)
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Lista de motos en preventa -->
+<section class="section">
+  <div class="container">
+
+    <div class="section__header">
+      <h2 class="section__title">Motos en <span class="highlight">Preventa</span></h2>
+      <p class="section__desc">Precios con descuento exclusivos para reservas anticipadas.</p>
+    </div>
+
+    <div class="presale-list">
+
+      <!-- Hakuchou Drag -->
+      <div class="presale-card reveal">
+        <span class="presale-card__badge">⚡ HOT</span>
+        <div style="font-size:2.5rem;margin-bottom:.8rem;">🏍️</div>
+        <div class="presale-card__name">Hakuchou Drag</div>
+        <div style="color:var(--color-muted);font-size:.85rem;margin-bottom:.8rem;">Western · Supersport Dragster</div>
+        <div class="presale-card__original">GTA\$ 976,000</div>
+        <div class="presale-card__price">GTA\$ 781,600</div>
+        <div class="badge badge--red" style="margin:.6rem 0;">-20% Preventa</div>
+        <div style="margin-top:1rem;">
+          <a href="{% url 'moto_detalle' 'hakuchou-drag' %}" class="btn btn--primary" style="width:100%;justify-content:center;font-size:.82rem;padding:.6rem 1rem;">
+            <i class="ri-shopping-cart-line"></i> Reservar ahora
+          </a>
+        </div>
+      </div>
+
+      <!-- Shotaro -->
+      <div class="presale-card reveal reveal-delay-1">
+        <span class="presale-card__badge">🌀 LIMITADO</span>
+        <div style="font-size:2.5rem;margin-bottom:.8rem;">🌀</div>
+        <div class="presale-card__name">Nagasaki Shotaro</div>
+        <div style="color:var(--color-muted);font-size:.85rem;margin-bottom:.8rem;">Nagasaki · Futurista</div>
+        <div class="presale-card__original">GTA\$ 2,225,000</div>
+        <div class="presale-card__price">GTA\$ 1,780,000</div>
+        <div class="badge badge--red" style="margin:.6rem 0;">-20% Preventa</div>
+        <div style="margin-top:1rem;">
+          <a href="{% url 'moto_detalle' 'shotaro' %}" class="btn btn--primary" style="width:100%;justify-content:center;font-size:.82rem;padding:.6rem 1rem;">
+            <i class="ri-shopping-cart-line"></i> Reservar ahora
+          </a>
+        </div>
+      </div>
+
+      <!-- Deathbike -->
+      <div class="presale-card reveal reveal-delay-2">
+        <span class="presale-card__badge">💀 ARENA</span>
+        <div style="font-size:2.5rem;margin-bottom:.8rem;">💀</div>
+        <div class="presale-card__name">Deathbike (Future Shock)</div>
+        <div style="color:var(--color-muted);font-size:.85rem;margin-bottom:.8rem;">Western · Arena War</div>
+        <div class="presale-card__original">GTA\$ 1,269,000</div>
+        <div class="presale-card__price">GTA\$ 1,015,200</div>
+        <div class="badge badge--red" style="margin:.6rem 0;">-20% Preventa</div>
+        <div style="margin-top:1rem;">
+          <a href="{% url 'moto_detalle' 'deathbike' %}" class="btn btn--primary" style="width:100%;justify-content:center;font-size:.82rem;padding:.6rem 1rem;">
+            <i class="ri-shopping-cart-line"></i> Reservar ahora
+          </a>
+        </div>
+      </div>
+
+      <!-- Oppressor MK II -->
+      <div class="presale-card reveal reveal-delay-3">
+        <span class="presale-card__badge">🚀 ESPECIAL</span>
+        <div style="font-size:2.5rem;margin-bottom:.8rem;">🚀</div>
+        <div class="presale-card__name">Pegassi Oppressor MK II</div>
+        <div style="color:var(--color-muted);font-size:.85rem;margin-bottom:.8rem;">Pegassi · Hover / Cohetes</div>
+        <div class="presale-card__original">GTA\$ 8,000,000</div>
+        <div class="presale-card__price">GTA\$ 3,890,250</div>
+        <div class="badge badge--gold" style="margin:.6rem 0;">Precio Trade-in</div>
+        <div style="margin-top:1rem;">
+          <a href="{% url 'moto_detalle' 'oppressor-mk2' %}" class="btn btn--primary" style="width:100%;justify-content:center;font-size:.82rem;padding:.6rem 1rem;">
+            <i class="ri-shopping-cart-line"></i> Reservar ahora
+          </a>
+        </div>
+      </div>
+
+      <!-- Manchez Scout -->
+      <div class="presale-card reveal reveal-delay-1">
+        <span class="presale-card__badge">🌄 NUEVO</span>
+        <div style="font-size:2.5rem;margin-bottom:.8rem;">🏕️</div>
+        <div class="presale-card__name">Western Manchez Scout</div>
+        <div style="color:var(--color-muted);font-size:.85rem;margin-bottom:.8rem;">Western · Scout / Offroad</div>
+        <div class="presale-card__original">GTA\$ 225,000</div>
+        <div class="presale-card__price">GTA\$ 180,000</div>
+        <div class="badge badge--red" style="margin:.6rem 0;">-20% Preventa</div>
+        <div style="margin-top:1rem;">
+          <a href="{% url 'moto_detalle' 'manchez-scout' %}" class="btn btn--primary" style="width:100%;justify-content:center;font-size:.82rem;padding:.6rem 1rem;">
+            <i class="ri-shopping-cart-line"></i> Reservar ahora
+          </a>
+        </div>
+      </div>
+
+      <!-- Zombie Bobber -->
+      <div class="presale-card reveal reveal-delay-2">
+        <span class="presale-card__badge">🧟 CHOPPER</span>
+        <div style="font-size:2.5rem;margin-bottom:.8rem;">🧟</div>
+        <div class="presale-card__name">Western Zombie Bobber</div>
+        <div style="color:var(--color-muted);font-size:.85rem;margin-bottom:.8rem;">Western · Chopper Custom</div>
+        <div class="presale-card__original">GTA\$ 149,000</div>
+        <div class="presale-card__price">GTA\$ 119,200</div>
+        <div class="badge badge--red" style="margin:.6rem 0;">-20% Preventa</div>
+        <div style="margin-top:1rem;">
+          <a href="{% url 'moto_detalle' 'zombie-bobber' %}" class="btn btn--primary" style="width:100%;justify-content:center;font-size:.82rem;padding:.6rem 1rem;">
+            <i class="ri-shopping-cart-line"></i> Reservar ahora
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /presale-list -->
+
+  </div>
+</section>
+
+<!-- Términos preventa -->
+<section class="section section--alt" style="padding-top:0;padding-bottom:3rem;">
+  <div class="container" style="max-width:700px;text-align:center;">
+    <div style="background:var(--color-surface2);border:1px solid var(--color-border);
+                border-radius:var(--radius);padding:2rem;">
+      <h3 style="font-family:var(--font-title);font-size:1rem;text-transform:uppercase;
+                 letter-spacing:.1em;color:var(--color-primary);margin-bottom:1rem;">
+        Términos de Preventa
+      </h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:.6rem;text-align:left;">
+        <li style="display:flex;gap:.6rem;color:var(--color-muted);font-size:.9rem;">
+          <i class="ri-checkbox-circle-line" style="color:var(--color-primary);flex-shrink:0;"></i>
+          Precios exclusivos solo durante el período de preventa.
+        </li>
+        <li style="display:flex;gap:.6rem;color:var(--color-muted);font-size:.9rem;">
+          <i class="ri-checkbox-circle-line" style="color:var(--color-primary);flex-shrink:0;"></i>
+          La reserva garantiza el precio aunque suba después del lanzamiento.
+        </li>
+        <li style="display:flex;gap:.6rem;color:var(--color-muted);font-size:.9rem;">
+          <i class="ri-checkbox-circle-line" style="color:var(--color-primary);flex-shrink:0;"></i>
+          Disponibilidad limitada. Primero en llegar, primero en reservar.
+        </li>
+        <li style="display:flex;gap:.6rem;color:var(--color-muted);font-size:.9rem;">
+          <i class="ri-information-line" style="color:var(--color-accent);flex-shrink:0;"></i>
+          <em>Sitio de promoción ficticia. Todos los precios son referencia del juego GTA Online.</em>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+

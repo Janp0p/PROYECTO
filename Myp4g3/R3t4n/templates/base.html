@@ -1,0 +1,274 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MotoVerse — Las motocicletas más icónicas de GTA Online. Catálogo, comparativas y preventa.">
+  <title>{% block title %}MotoVerse GTA{% endblock %}</title>
+
+  <!-- Fuentes (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Íconos (Remix Icons - sin dependencias npm) -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+
+  <!-- CSS propio -->
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <link rel="stylesheet" href="{% static 'css/animations.css' %}">
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+  <nav class="navbar" aria-label="Navegación principal">
+
+    <!-- Logo / Inicio (imagen personalizable) -->
+    <a href="{% url 'inicio' %}" class="navbar__logo" aria-label="Ir al inicio">
+      <!--
+        ── PERSONALIZA TU LOGO ──
+        Coloca tu imagen en: R3t4n/static/img/logo.png
+        y descomenta la línea de abajo:
+      -->
+      <!-- <img src="{% static 'img/logo.png' %}" alt="MotoVerse GTA logo"> -->
+      <img src="{% static 'img/logo.png' %}"
+           alt="MotoVerse GTA logo"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <span class="navbar__brand-text" style="display:none;">MotoVerse</span>
+      <span class="navbar__brand-text">MotoVerse</span>
+    </a>
+
+    <!-- Botón hamburguesa (móvil) -->
+    <button class="navbar__toggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- Menú principal -->
+    <ul class="navbar__menu" role="list">
+
+      <!-- Inicio -->
+      <li class="navbar__item">
+        <a href="{% url 'inicio' %}" class="navbar__link">
+          <i class="ri-home-4-line"></i> Inicio
+        </a>
+      </li>
+
+      <!-- Marcas (dropdown) -->
+      <li class="navbar__item">
+        <a href="{% url 'marcas' %}" class="navbar__link">
+          <i class="ri-shield-star-line"></i> Marcas
+          <span class="arrow">▾</span>
+        </a>
+        <div class="navbar__dropdown" role="menu">
+          <a href="{% url 'marca_detalle' 'western' %}" role="menuitem">⚡ Western (Hakuchou, Drag...)</a>
+          <a href="{% url 'marca_detalle' 'pegassi' %}" role="menuitem">🦅 Pegassi (Bati, Faggio...)</a>
+          <a href="{% url 'marca_detalle' 'nagasaki' %}" role="menuitem">🏍️ Nagasaki (Shotaro...)</a>
+          <a href="{% url 'marca_detalle' 'maibatsu' %}" role="menuitem">🌸 Maibatsu (Sanchez...)</a>
+          <a href="{% url 'marca_detalle' 'dinka' %}" role="menuitem">🔵 Dinka (Vindicator...)</a>
+          <a href="{% url 'marcas' %}" role="menuitem" style="color:var(--color-accent);">Ver todas las marcas →</a>
+        </div>
+      </li>
+
+      <!-- Offroad -->
+      <li class="navbar__item">
+        <a href="{% url 'offroad' %}" class="navbar__link">
+          <i class="ri-roadster-line"></i> Offroad
+        </a>
+      </li>
+
+      <!-- Preventa -->
+      <li class="navbar__item">
+        <a href="{% url 'preventa' %}" class="navbar__link">
+          <i class="ri-flashlight-line"></i> Preventa
+          <span class="badge badge--red" style="margin-left:.3rem;">HOT</span>
+        </a>
+      </li>
+
+      <!-- Visión -->
+      <li class="navbar__item">
+        <a href="{% url 'vision' %}" class="navbar__link">
+          <i class="ri-eye-line"></i> Visión
+        </a>
+      </li>
+
+      <!-- Comparación -->
+      <li class="navbar__item">
+        <a href="{% url 'comparacion' %}" class="navbar__link">
+          <i class="ri-scales-3-line"></i> Comparación
+        </a>
+      </li>
+
+      <!-- Redes Sociales -->
+      <li class="navbar__item">
+        <a href="{% url 'redes' %}" class="navbar__link">
+          <i class="ri-share-line"></i> Redes
+        </a>
+      </li>
+
+      <!-- Favoritos (submenú) -->
+      <li class="navbar__item">
+        <a href="#" class="navbar__link">
+          <i class="ri-star-line"></i> Favoritos
+          <span class="arrow">▾</span>
+        </a>
+        <div class="navbar__dropdown" id="fav-submenu" role="menu">
+          <span style="padding:0.5rem 1rem;display:block;color:var(--color-muted);font-size:0.85rem;">Cargando...</span>
+        </div>
+      </li>
+
+      <!-- Usuario / Iniciar Sesión -->
+      {% if request.session.user_email %}
+        <li class="navbar__item">
+          <a href="#" class="navbar__link" style="color:var(--color-primary);">
+            <i class="ri-user-line"></i> {{ request.session.user_email }}
+            <span class="arrow">▾</span>
+          </a>
+          <div class="navbar__dropdown" role="menu">
+            <a href="{% url 'logout' %}" role="menuitem">Cerrar sesión</a>
+          </div>
+        </li>
+      {% else %}
+        <li class="navbar__item">
+          <a href="{% url 'login' %}" class="navbar__link" style="color:var(--color-primary);">
+            <i class="ri-login-box-line"></i> Iniciar Sesión
+          </a>
+        </li>
+      {% endif %}
+
+    </ul>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       CONTENIDO PRINCIPAL
+  ═══════════════════════════════════════════ -->
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer__grid">
+
+      <div>
+        <div class="footer__brand">MotoVerse GTA</div>
+        <p class="footer__desc">
+          El catálogo definitivo de motocicletas de GTA Online.<br>
+          Velocidad, estilo y adrenalina en cada kilómetro virtual.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer__heading">Catálogo</div>
+        <ul class="footer__links">
+          <li><a href="{% url 'marcas' %}">Todas las marcas</a></li>
+          <li><a href="{% url 'offroad' %}">Offroad</a></li>
+          <li><a href="{% url 'comparacion' %}">Comparativas</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer__heading">Empresa</div>
+        <ul class="footer__links">
+          <li><a href="{% url 'vision' %}">Nuestra Visión</a></li>
+          <li><a href="{% url 'preventa' %}">Preventa</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer__heading">Redes</div>
+        <ul class="footer__links">
+          <li><a href="{% url 'redes' %}">Todas las redes</a></li>
+          <!-- Añade tus redes aquí -->
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2026 MotoVerse GTA — Todos los derechos reservados</p>
+      <p class="footer__disclaimer">
+        Sitio de entretenimiento ficticio. GTA Online y sus marcas son propiedad de Rockstar Games.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Botón Scroll Top -->
+  <button class="scroll-top" aria-label="Volver arriba" title="Volver arriba">
+    <i class="ri-arrow-up-line"></i>
+  </button>
+
+  <!-- JS principal -->
+  <script src="{% static 'js/main.js' %}"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      function getCookie(name) {
+        const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
+        return match ? decodeURIComponent(match[2]) : "";
+      }
+
+      function renderFavSubmenu(favoritos) {
+        const menu = document.getElementById("fav-submenu");
+        if (!menu) return;
+        if (!favoritos || favoritos.length === 0) {
+          menu.innerHTML =
+            '<span style="padding:0.5rem 1rem;display:block;color:var(--color-muted);font-size:0.85rem;">Sin favoritos aún</span>';
+          return;
+        }
+        menu.innerHTML = favoritos
+          .map(
+            (slug) =>
+              `<a href="/motos/${slug}/" role="menuitem">★ ${slug.replace(/-/g, " ")}</a>`
+          )
+          .join("");
+      }
+
+      fetch("/favoritos/lista/")
+        .then((r) => (r.ok ? r.json() : { favoritos: [] }))
+        .then((data) => {
+          renderFavSubmenu(data.favoritos);
+          const favSet = new Set(data.favoritos || []);
+          document.querySelectorAll(".fav-btn").forEach((btn) => {
+            if (favSet.has(btn.dataset.slug)) {
+              btn.textContent = "★ En Favoritos";
+              btn.style.borderColor = "var(--color-primary)";
+              btn.style.color = "var(--color-primary)";
+            }
+          });
+          const detailBtn = document.getElementById("detail-fav-btn");
+          if (detailBtn && favSet.has(detailBtn.dataset.slug)) {
+            detailBtn.innerHTML = '<i class="ri-star-fill"></i> En Favoritos';
+          }
+        })
+        .catch(() => {});
+
+      const detailFavBtn = document.getElementById("detail-fav-btn");
+      if (detailFavBtn) {
+        detailFavBtn.addEventListener("click", async () => {
+          const slug = detailFavBtn.dataset.slug;
+          try {
+            const res = await fetch(`/favoritos/toggle/${slug}/`, { method: "POST" });
+            if (!res.ok) return;
+            const data = await res.json();
+            detailFavBtn.innerHTML = data.favorito
+              ? '<i class="ri-star-fill"></i> En Favoritos'
+              : '<i class="ri-star-line"></i> Añadir a favoritos';
+            renderFavSubmenu(data.favoritos);
+          } catch (err) {
+            console.error("Error al actualizar favorito:", err);
+          }
+        });
+      }
+    });
+  </script>
+  {% block extra_js %}{% endblock %}
+
+</body>
+</html>
+

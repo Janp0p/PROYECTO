@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Marcas — MotoVerse GTA{% endblock %}
+
+{% block content %}
+
+<div style="padding-top:100px;"></div>
+
+<!-- Cabecera -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__header">
+      <span class="section__label">Fabricantes</span>
+      <h1 class="section__title">Marcas de <span class="highlight">GTA Online</span></h1>
+      <div class="glow-line glow-line--center"></div>
+      <p class="section__desc">
+        Todas las marcas de motos disponibles en el juego, organizadas por categoría.
+        Haz clic en una marca para ver su catálogo completo.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Grid de marcas -->
+<section class="section">
+  <div class="container">
+
+    <div class="bikes-grid">
+
+      <!-- WESTERN -->
+      <a href="{% url 'marca_detalle' 'western' %}" class="bike-card reveal">
+        <div class="bike-card__img-placeholder" style="background:linear-gradient(135deg,#1a0a0a,#3d1515);">🏍️</div>
+        <div class="bike-card__body">
+          <div class="bike-card__category">Americana · Chopper / Supersport</div>
+          <div class="bike-card__name">Western Motorcycle</div>
+          <p style="color:var(--color-muted);font-size:.88rem;margin-top:.5rem;">
+            Dakuchou Drag, Daemon, Deathbike, Zombie Chopper, Sovereign…
+          </p>
+          <div class="bike-card__stats">
+            <div class="stat">
+              <span class="stat__label">Motos</span>
+              <span class="stat__value">10+</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Top Speed</span>
+              <span class="stat__value">214 km/h</span>
+            </div>
+          </div>
+        </div>
+        <div class="bike-card__footer">
+          <span class="badge badge--gold">Hakuchou Drag · TOP 1</span>
+          <span style="color:var(--color-primary);">Ver →</span>
+        </div>
+      </a>
+
+      <!-- PEGASSI -->
+      <a href="{% url 'marca_detalle' 'pegassi' %}" class="bike-card reveal reveal-delay-1">
+        <div class="bike-card__img-placeholder" style="background:linear-gradient(135deg,#0a0a1a,#151555);">🦅</div>
+        <div class="bike-card__body">
+          <div class="bike-card__category">Italiana · Supersport / Sport</div>
+          <div class="bike-card__name">Pegassi</div>
+          <p style="color:var(--color-muted);font-size:.88rem;margin-top:.5rem;">
+            Bati 801, Bati 801RR, Faggio, Faggio Mod, Faggio Sport…
+          </p>
+          <div class="bike-card__stats">
+            <div class="stat">
+              <span class="stat__label">Motos</span>
+              <span class="stat__value">8+</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Top Speed</span>
+              <span class="stat__value">200 km/h</span>
+            </div>
+          </div>
+        </div>
+        <div class="bike-card__footer">
+          <span class="badge badge--gold">Bati 801RR · TOP 2</span>
+          <span style="color:var(--color-primary);">Ver →</span>
+        </div>
+      </a>
+
+      <!-- NAGASAKI -->
+      <a href="{% url 'marca_detalle' 'nagasaki' %}" class="bike-card reveal reveal-delay-2">
+        <div class="bike-card__img-placeholder" style="background:linear-gradient(135deg,#0a1a0a,#153015);">🏍️</div>
+        <div class="bike-card__body">
+          <div class="bike-card__category">Japonesa · Supersport / Dirt</div>
+          <div class="bike-card__name">Nagasaki</div>
+          <p style="color:var(--color-muted);font-size:.88rem;margin-top:.5rem;">
+            Shotaro, Carbon RS, Blazer, Buzzard (moto)…
+          </p>
+          <div class="bike-card__stats">
+            <div class="stat">
+              <span class="stat__label">Motos</span>
+              <span class="stat__value">5+</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Top Speed</span>
+              <span class="stat__value">198 km/h</span>
+            </div>
+          </div>
+        </div>
+        <div class="bike-card__footer">
+          <span class="badge badge--gold">Shotaro · Futurista</span>
+          <span style="color:var(--color-primary);">Ver →</span>
+        </div>
+      </a>
+
+      <!-- MAIBATSU -->
+      <a href="{% url 'marca_detalle' 'maibatsu' %}" class="bike-card reveal reveal-delay-3">
+        <div class="bike-card__img-placeholder" style="background:linear-gradient(135deg,#1a0a1a,#350a35);">🌸</div>
+        <div class="bike-card__body">
+          <div class="bike-card__category">Japonesa · Dirt / Off-Road</div>
+          <div class="bike-card__name">Maibatsu</div>
+          <p style="color:var(--color-muted);font-size:.88rem;margin-top:.5rem;">
+            Sanchez, Sanchez Livery…
+          </p>
+          <div class="bike-card__stats">
+            <div class="stat">
+              <span class="stat__label">Motos</span>
+              <span class="stat__value">2+</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Uso</span>
+              <span class="stat__value">Dirt</span>
+            </div>
+          </div>
+        </div>
+        <div class="bike-card__footer">
+          <span class="badge badge--muted">Sanchez · Clásica</span>
+          <span style="color:var(--color-primary);">Ver →</span>
+        </div>
+      </a>
+
+      <!-- DINKA -->
+      <a href="{% url 'marca_detalle' 'dinka' %}" class="bike-card reveal reveal-delay-1">
+        <div class="bike-card__img-placeholder" style="background:linear-gradient(135deg,#0a1020,#0a2040);">🔵</div>
+        <div class="bike-card__body">
+          <div class="bike-card__category">Japonesa · Sport</div>
+          <div class="bike-card__name">Dinka</div>
+          <p style="color:var(--color-muted);font-size:.88rem;margin-top:.5rem;">
+            Vindicator, Thrust…
+          </p>
+          <div class="bike-card__stats">
+            <div class="stat">
+              <span class="stat__label">Motos</span>
+              <span class="stat__value">2+</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Top Speed</span>
+              <span class="stat__value">175 km/h</span>
+            </div>
+          </div>
+        </div>
+        <div class="bike-card__footer">
+          <span class="badge badge--muted">Vindicator</span>
+          <span style="color:var(--color-primary);">Ver →</span>
+        </div>
+      </a>
+
+      <!-- LCC -->
+      <a href="{% url 'marca_detalle' 'lcc' %}" class="bike-card reveal reveal-delay-2">
+        <div class="bike-card__img-placeholder" style="background:linear-gradient(135deg,#1a1000,#302000);">🏆</div>
+        <div class="bike-card__body">
+          <div class="bike-card__category">Británica · Cruiser / Clásica</div>
+          <div class="bike-card__name">LCC</div>
+          <p style="color:var(--color-muted);font-size:.88rem;margin-top:.5rem;">
+            Innovation, Avarus, Skiff…
+          </p>
+          <div class="bike-card__stats">
+            <div class="stat">
+              <span class="stat__label">Motos</span>
+              <span class="stat__value">3+</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Estilo</span>
+              <span class="stat__value">Chopper</span>
+            </div>
+          </div>
+        </div>
+        <div class="bike-card__footer">
+          <span class="badge badge--muted">Innovation · Retro</span>
+          <span style="color:var(--color-primary);">Ver →</span>
+        </div>
+      </a>
+
+      <!-- SHITZU -->
+      <a href="{% url 'marca_detalle' 'shitzu' %}" class="bike-card reveal reveal-delay-3">
+        <div class="bike-card__img-placeholder" style="background:linear-gradient(135deg,#001a1a,#003030);">🌊</div>
+        <div class="bike-card__body">
+          <div class="bike-card__category">Japonesa · Hover / Especial</div>
+          <div class="bike-card__name">Shitzu</div>
+          <p style="color:var(--color-muted);font-size:.88rem;margin-top:.5rem;">
+            Hakumai, Defiler, PCJ 600, Vortex…
+          </p>
+          <div class="bike-card__stats">
+            <div class="stat">
+              <span class="stat__label">Motos</span>
+              <span class="stat__value">4+</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Especial</span>
+              <span class="stat__value">Hover</span>
+            </div>
+          </div>
+        </div>
+        <div class="bike-card__footer">
+          <span class="badge badge--red">PCJ 600 · Clásica</span>
+          <span style="color:var(--color-primary);">Ver →</span>
+        </div>
+      </a>
+
+      <!-- PRINCIPE -->
+      <a href="{% url 'marca_detalle' 'principe' %}" class="bike-card reveal reveal-delay-4">
+        <div class="bike-card__img-placeholder" style="background:linear-gradient(135deg,#1a1520,#2a2035);">👑</div>
+        <div class="bike-card__body">
+          <div class="bike-card__category">Española · Sport / Naked</div>
+          <div class="bike-card__name">Principe</div>
+          <p style="color:var(--color-muted);font-size:.88rem;margin-top:.5rem;">
+            Lectro, Chimera…
+          </p>
+          <div class="bike-card__stats">
+            <div class="stat">
+              <span class="stat__label">Motos</span>
+              <span class="stat__value">2+</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Tipo</span>
+              <span class="stat__value">Sport</span>
+            </div>
+          </div>
+        </div>
+        <div class="bike-card__footer">
+          <span class="badge badge--muted">Lectro · Eléctrica</span>
+          <span style="color:var(--color-primary);">Ver →</span>
+        </div>
+      </a>
+
+    </div><!-- /bikes-grid -->
+
+  </div>
+</section>
+
+{% endblock %}
+

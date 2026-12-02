@@ -1,0 +1,32 @@
+# Entorno virtual
+Tr4sh4n/
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Django
+*.log
+local_settings.py
+staticfiles/
+media/
+
+# Variables de entorno
+.env
+.env.*
+
+# IDEs y sistema
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Nota: db.sqlite3 se deja intencionalmente FUERA del .gitignore
+# para poder subir la base de datos con los usuarios de prueba a GitHub.

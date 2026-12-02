@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Comparación Real vs. GTA — MotoVerse{% endblock %}
+
+{% block content %}
+
+<div style="padding-top:100px;"></div>
+
+<!-- Header -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__header">
+      <span class="section__label">GTA Online vs. Vida Real</span>
+      <h1 class="section__title">
+        Comparativa <span class="highlight">Real</span>
+      </h1>
+      <div class="glow-line glow-line--center"></div>
+      <p class="section__desc">
+        ¿En qué motos del mundo real se inspiran las de GTA Online?
+        Comparamos estadísticas, diseño y prestaciones.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Comparativa Principal: Hakuchou Drag vs Kawasaki Ninja H2R -->
+<section class="section">
+  <div class="container">
+
+    <h2 class="section__title" style="font-size:1.5rem;margin-bottom:2rem;">
+      <span class="highlight">⚡</span> Hakuchou Drag vs. Kawasaki Ninja H2R
+    </h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:3rem;flex-wrap:wrap;">
+
+      <!-- GTA -->
+      <div style="background:var(--color-surface2);border:2px solid var(--color-primary);
+                  border-radius:var(--radius);padding:1.5rem;text-align:center;">
+        <div class="offroad-tag">GTA Online</div>
+        <div style="font-size:4rem;margin:1rem 0;">🏍️</div>
+        <h3 style="font-family:var(--font-title);font-size:1.2rem;font-weight:700;
+                   text-transform:uppercase;color:var(--color-primary);">Western Hakuchou Drag</h3>
+        <div class="speed-bar" style="margin-top:1.2rem;text-align:left;">
+          <div class="speed-bar__item">
+            <span class="speed-bar__label">Velocidad</span>
+            <div class="speed-bar__track"><div class="speed-bar__fill" data-speed="100"></div></div>
+            <span class="speed-bar__value">100</span>
+          </div>
+          <div class="speed-bar__item">
+            <span class="speed-bar__label">Aceler.</span>
+            <div class="speed-bar__track"><div class="speed-bar__fill" data-speed="88"></div></div>
+            <span class="speed-bar__value">88</span>
+          </div>
+          <div class="speed-bar__item">
+            <span class="speed-bar__label">Manejo</span>
+            <div class="speed-bar__track"><div class="speed-bar__fill" data-speed="72"></div></div>
+            <span class="speed-bar__value">72</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- REAL -->
+      <div style="background:var(--color-surface2);border:2px solid var(--color-muted);
+                  border-radius:var(--radius);padding:1.5rem;text-align:center;">
+        <div style="display:inline-block;padding:.25rem .8rem;background:rgba(106,106,138,.15);
+                    border:1px solid var(--color-muted);color:var(--color-muted);
+                    font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+                    border-radius:3px;margin-bottom:.6rem;">Vida Real</div>
+        <div style="font-size:4rem;margin:1rem 0;">🏎️</div>
+        <h3 style="font-family:var(--font-title);font-size:1.2rem;font-weight:700;
+                   text-transform:uppercase;color:var(--color-muted);">Kawasaki Ninja H2R</h3>
+        <div class="speed-bar" style="margin-top:1.2rem;text-align:left;">
+          <div class="speed-bar__item">
+            <span class="speed-bar__label">Potencia</span>
+            <div class="speed-bar__track"><div class="speed-bar__fill" data-speed="98"></div></div>
+            <span class="speed-bar__value">310 CV</span>
+          </div>
+          <div class="speed-bar__item">
+            <span class="speed-bar__label">Veloc. máx</span>
+            <div class="speed-bar__track"><div class="speed-bar__fill" data-speed="95"></div></div>
+            <span class="speed-bar__value">400 km/h</span>
+          </div>
+          <div class="speed-bar__item">
+            <span class="speed-bar__label">Peso</span>
+            <div class="speed-bar__track"><div class="speed-bar__fill" data-speed="55"></div></div>
+            <span class="speed-bar__value">216 kg</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tabla comparativa completa -->
+    <div class="section__header">
+      <h2 class="section__title" style="font-size:1.5rem;">
+        Tabla <span class="highlight">Comparativa</span> Completa
+      </h2>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Característica</th>
+            <th>GTA Online (Moto)</th>
+            <th>Modelo Real</th>
+            <th>Similitud</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr>
+            <td><strong>Hakuchou Drag</strong></td>
+            <td class="winner">Western (GTA)</td>
+            <td>Kawasaki Ninja H2R / Suzuki Hayabusa</td>
+            <td><span class="badge badge--gold">Alta</span></td>
+          </tr>
+
+          <tr>
+            <td><strong>Bati 801</strong></td>
+            <td class="winner">Pegassi (GTA)</td>
+            <td>Ducati 1199 Panigale</td>
+            <td><span class="badge badge--gold">Alta</span></td>
+          </tr>
+
+          <tr>
+            <td><strong>Bati 801RR</strong></td>
+            <td class="winner">Pegassi (GTA)</td>
+            <td>Ducati 1199 Panigale R</td>
+            <td><span class="badge badge--gold">Muy Alta</span></td>
+          </tr>
+
+          <tr>
+            <td><strong>Hakuchou</strong></td>
+            <td class="winner">Western (GTA)</td>
+            <td>Suzuki Hayabusa / Honda CBR1100XX</td>
+            <td><span class="badge badge--gold">Alta</span></td>
+          </tr>
+
+          <tr>
+            <td><strong>Shotaro</strong></td>
+            <td class="winner">Nagasaki (GTA)</td>
+            <td>Moto de TRON (Ficticia)</td>
+            <td><span class="badge badge--muted">Ficticia</span></td>
+          </tr>
+
+          <tr>
+            <td><strong>Daemon</strong></td>
+            <td class="winner">Western (GTA)</td>
+            <td>Harley-Davidson V-Rod / Fat Boy</td>
+            <td><span class="badge badge--gold">Alta</span></td>
+          </tr>
+
+          <tr>
+            <td><strong>PCJ 600</strong></td>
+            <td class="winner">Shitzu (GTA)</td>
+            <td>Honda CBR600F / Yamaha R6</td>
+            <td><span class="badge badge--gold">Alta</span></td>
+          </tr>
+
+          <tr>
+            <td><strong>Sanchez</strong></td>
+            <td class="winner">Maibatsu (GTA)</td>
+            <td>Honda XR650 / Yamaha WR450F</td>
+            <td><span class="badge badge--gold">Alta</span></td>
+          </tr>
+
+          <tr>
+            <td><strong>Zombie Chopper</strong></td>
+            <td class="winner">Western (GTA)</td>
+            <td>Indian Scout / Harley Softail</td>
+            <td><span class="badge badge--gold">Media</span></td>
+          </tr>
+
+          <tr>
+            <td><strong>Vindicator</strong></td>
+            <td class="winner">Dinka (GTA)</td>
+            <td>BMW S1000RR / Honda CBR1000RR</td>
+            <td><span class="badge badge--gold">Alta</span></td>
+          </tr>
+
+          <tr>
+            <td><strong>Deathbike</strong></td>
+            <td class="winner">Western (GTA)</td>
+            <td>Sin equivalente real (Arena War)</td>
+            <td><span class="badge badge--red">Ficticia</span></td>
+          </tr>
+
+          <tr>
+            <td><strong>Oppressor MK II</strong></td>
+            <td class="winner">Pegassi (GTA)</td>
+            <td>Sin equivalente (moto voladora)</td>
+            <td><span class="badge badge--red">Ficticia</span></td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Nota -->
+    <div style="margin-top:2rem;background:var(--color-surface2);border:1px solid var(--color-border);
+                border-left:3px solid var(--color-primary);border-radius:var(--radius);
+                padding:1.2rem 1.5rem;">
+      <p style="color:var(--color-muted);font-size:.88rem;line-height:1.7;">
+        <i class="ri-information-line" style="color:var(--color-primary);"></i>
+        Las comparativas son estimaciones basadas en el diseño visual y el nombre de los fabricantes ficticios de GTA Online.
+        Rockstar Games toma inspiración del mundo real pero no usa marcas reales. Las estadísticas de GTA son valores
+        del juego en escala de 0–100. Las del mundo real son datos técnicos oficiales.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
+

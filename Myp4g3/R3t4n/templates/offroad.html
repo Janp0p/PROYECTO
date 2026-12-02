@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Offroad — MotoVerse GTA{% endblock %}
+
+{% block content %}
+
+<div style="padding-top:100px;"></div>
+
+<!-- Hero Offroad -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__header">
+      <span class="offroad-tag">Vehículos Recreativos & Offroad</span>
+      <h1 class="section__title">
+        Más allá <span class="highlight">del asfalto</span>
+      </h1>
+      <div class="glow-line glow-line--center"></div>
+      <p class="section__desc">
+        No son motos tradicionales, pero dominan cualquier terreno.
+        Buggies, karts y vehículos de todo terreno que dan una experiencia única en GTA Online.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Intro Offroad -->
+<section class="section">
+  <div class="container">
+    <div class="offroad-intro">
+      <div>
+        <span class="offroad-tag">¿Qué es la categoría Offroad?</span>
+        <h2 class="section__title" style="font-size:1.8rem;text-align:left;margin-top:.5rem;">
+          Aventura sin <span class="highlight">límites</span>
+        </h2>
+        <div class="glow-line"></div>
+        <p style="color:var(--color-muted);margin-top:1rem;line-height:1.8;">
+          Los vehículos offroad de GTA Online no son motos convencionales, pero comparten
+          la adrenalina y el espíritu libre de las dos ruedas. Desde buggies todo terreno
+          hasta karts ultrarrápidos y vehículos recreativos únicos.
+        </p>
+        <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+          <div class="badge badge--red">Todo terreno</div>
+          <div class="badge badge--gold">Alta resistencia</div>
+          <div class="badge badge--muted">Experiencia única</div>
+        </div>
+      </div>
+
+      <div class="vision-image">
+        <!-- Placeholder imagen offroad -->
+        <div class="vision-image__placeholder">🏜️</div>
+        <!--
+          PERSONALIZA:
+          <img src="{% static 'img/offroad-hero.jpg' %}" alt="Offroad GTA Online" style="width:100%;height:360px;object-fit:cover;">
+        -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Vehículos Offroad -->
+<section class="section section--alt">
+  <div class="container">
+
+    <div class="section__header">
+      <h2 class="section__title">Catálogo <span class="highlight">Offroad</span></h2>
+    </div>
+
+    <div class="bikes-grid">
+
+      <!-- Nagasaki Outlaw -->
+      <a href="{% url 'moto_detalle' 'outlaw' %}" class="bike-card reveal">
+        <div class="bike-card__img-placeholder" style="background:linear-gradient(135deg,#1a1200,#332200);">🏁</div>
+        <div class="bike-card__body">
+          <div class="bike-card__category">Nagasaki · Buggy / Offroad</div>
+          <div class="bike-card__name">Nagasaki Outlaw</div>
+          <p style="color:var(--color-muted);font-size:.88rem;margin-top:.5rem;">
+            Buggy todo terreno de dos plazas con excepcional agarre en cualquier superficie.
+            Inspirado en los buggies de arena reales.
+          </p>
+          <div class="bike-card__stats">
+            <div class="stat"><span class="stat__label">Tipo</span><span class="stat__value">Buggy</span></div>
+            <div class="stat"><span class="stat__label">Plazas</span><span class="stat__value">2</span></div>
+            <div class="stat"><span class="stat__label">Tracción</span><span class="stat__value">4x4</span></div>
+          </div>
+        </div>
+        <div class="bike-card__footer">
+          <span class="bike-card__price">GTA\$ 1,790,350</span>
+          <span class="badge badge--red">OFFROAD</span>
+        </div>
+      </a>
+
+      <!-- BF Bifta -->
+      <a href="{% url 'moto_detalle' 'bifta' %}" class="bike-card reveal reveal-delay-1">
+        <div class="bike-card__img-placeholder" style="background:linear-gradient(135deg,#0a1a00,#152800);">🌵</div>
+        <div class="bike-card__body">
+          <div class="bike-card__category">BF · Buggy / Dune</div>
+          <div class="bike-card__name">BF Bifta</div>
+          <p style="color:var(--color-muted);font-size:.88rem;margin-top:.5rem;">
+            Buggy de dunas ligero y ágil, perfecto para el terreno arenoso del desierto de Blaine County.
+          </p>
+          <div class="bike-card__stats">
+            <div class="stat"><span class="stat__label">Tipo</span><span class="stat__value">Buggy</span></div>
+            <div class="stat"><span class="stat__label">Peso</span><span class="stat__value">Ligero</span></div>
+          </div>
+        </div>
+        <div class="bike-card__footer">
+          <span class="bike-card__price">GTA\$ 400,000</span>
+          <span class="badge badge--gold">DUNAS</span>
+        </div>
+      </a>
+
+      <!-- Blazer (ATV) -->
+      <a href="{% url 'moto_detalle' 'blazer' %}" class="bike-card reveal reveal-delay-2">
+        <div class="bike-card__img-placeholder" style="background:linear-gradient(135deg,#1a0000,#2a0808);">🔥</div>
+        <div class="bike-card__body">
+          <div class="bike-card__category">Nagasaki · ATV</div>
+          <div class="bike-card__name">Nagasaki Blazer</div>
+          <p style="color:var(--color-muted);font-size:.88rem;margin-top:.5rem;">
+            Cuatrimoto clásica de GTA Online, ideal para todo terreno y maniobras rápidas.
+          </p>
+          <div class="bike-card__stats">
+            <div class="stat"><span class="stat__label">Tipo</span><span class="stat__value">ATV</span></div>
+            <div class="stat"><span class="stat__label">Ruedas</span><span class="stat__value">4</span></div>
+          </div>
+        </div>
+        <div class="bike-card__footer">
+          <span class="bike-card__price">GTA\$ 8,000</span>
+          <span class="badge badge--muted">CLÁSICO</span>
+        </div>
+      </a>
+
+      <!-- Desert Raid -->
+      <a href="{% url 'moto_detalle' 'desert-raid' %}" class="bike-card reveal reveal-delay-3">
+        <div class="bike-card__img-placeholder" style="background:linear-gradient(135deg,#1a0f00,#2a1a00);">🏜️</div>
+        <div class="bike-card__body">
+          <div class="bike-card__category">BF · Rally / Desert</div>
+          <div class="bike-card__name">BF Desert Raid</div>
+          <p style="color:var(--color-muted);font-size:.88rem;margin-top:.5rem;">
+            Buggy de rally para el desierto, con suspensión de alto rendimiento y motor potente.
+          </p>
+          <div class="bike-card__stats">
+            <div class="stat"><span class="stat__label">Tipo</span><span class="stat__value">Rally</span></div>
+            <div class="stat"><span class="stat__label">Tracción</span><span class="stat__value">RWD</span></div>
+          </div>
+        </div>
+        <div class="bike-card__footer">
+          <span class="bike-card__price">GTA\$ 2,118,750</span>
+          <span class="badge badge--red">RALLY</span>
+        </div>
+      </a>
+
+      <!-- Inductor (Kart) -->
+      <a href="{% url 'moto_detalle' 'inductor' %}" class="bike-card reveal reveal-delay-1">
+        <div class="bike-card__img-placeholder" style="background:linear-gradient(135deg,#000a1a,#001530);">⚡</div>
+        <div class="bike-card__body">
+          <div class="bike-card__category">Declasse · Kart Eléctrico</div>
+          <div class="bike-card__name">Declasse Inductor</div>
+          <p style="color:var(--color-muted);font-size:.88rem;margin-top:.5rem;">
+            Kart eléctrico futurista de alta velocidad disponible en arenas.
+          </p>
+          <div class="bike-card__stats">
+            <div class="stat"><span class="stat__label">Tipo</span><span class="stat__value">Kart</span></div>
+            <div class="stat"><span class="stat__label">Motor</span><span class="stat__value">Eléctrico</span></div>
+          </div>
+        </div>
+        <div class="bike-card__footer">
+          <span class="bike-card__price">GTA\$ 1,515,000</span>
+          <span class="badge badge--gold">ELÉCTRICO</span>
+        </div>
+      </a>
+
+      <!-- Blazer Aqua -->
+      <a href="{% url 'moto_detalle' 'blazer-aqua' %}" class="bike-card reveal reveal-delay-2">
+        <div class="bike-card__img-placeholder" style="background:linear-gradient(135deg,#001a1a,#003030);">🌊</div>
+        <div class="bike-card__body">
+          <div class="bike-card__category">Nagasaki · ATV Anfibio</div>
+          <div class="bike-card__name">Nagasaki Blazer Aqua</div>
+          <p style="color:var(--color-muted);font-size:.88rem;margin-top:.5rem;">
+            El único ATV anfibio del juego. Circula tanto en tierra como en el agua.
+          </p>
+          <div class="bike-card__stats">
+            <div class="stat"><span class="stat__label">Tipo</span><span class="stat__value">Anfibio</span></div>
+            <div class="stat"><span class="stat__label">Ruedas</span><span class="stat__value">4</span></div>
+          </div>
+        </div>
+        <div class="bike-card__footer">
+          <span class="bike-card__price">GTA\$ 2,470,350</span>
+          <span class="badge badge--red">ANFIBIO</span>
+        </div>
+      </a>
+
+    </div><!-- /bikes-grid -->
+
+  </div>
+</section>
+
+<!-- Nota aclaratoria -->
+<section class="section" style="padding-top:0;">
+  <div class="container" style="max-width:700px;text-align:center;">
+    <div style="background:var(--color-surface2);border:1px solid var(--color-border);
+                border-left:3px solid var(--color-accent);border-radius:var(--radius);
+                padding:1.5rem;text-align:left;">
+      <div style="display:flex;gap:.8rem;align-items:flex-start;">
+        <i class="ri-information-line" style="color:var(--color-accent);font-size:1.2rem;flex-shrink:0;margin-top:.1rem;"></i>
+        <div>
+          <strong style="color:var(--color-text);display:block;margin-bottom:.3rem;">Sobre los vehículos Offroad</strong>
+          <p style="color:var(--color-muted);font-size:.9rem;line-height:1.7;">
+            Los vehículos de esta sección no son motocicletas de dos ruedas en el sentido
+            estricto, pero forman parte del espíritu aventurero de MotoVerse.
+            Son vehículos recreativos que ofrecen una experiencia de conducción única
+            en los terrenos más extremos del condado de San Andreas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+

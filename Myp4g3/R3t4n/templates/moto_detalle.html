@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ moto.nombre }} — MotoVerse GTA{% endblock %}
+
+{% block content %}
+
+<!-- Hero de la moto -->
+<div class="bike-detail">
+  <div class="bike-detail__hero">
+    <!--
+      PERSONALIZA LA IMAGEN DE LA MOTO:
+      Coloca tu imagen en static/img/motos/<slug>.jpg
+    -->
+    <div class="bike-detail__hero-img"
+         style="background:linear-gradient(135deg,#0d0d1a,#1a1a2e,#0f3460);
+                display:flex;align-items:center;justify-content:center;
+                font-size:8rem;color:rgba(255,255,255,.1);">
+      {{ moto.emoji }}
+    </div>
+    <div class="bike-detail__hero-overlay"></div>
+    <div class="bike-detail__hero-content">
+      <div class="offroad-tag">{{ moto.categoria }}</div>
+      <h1 class="section__title" style="font-size:clamp(2rem,5vw,3.5rem);margin-bottom:.5rem;">
+        {{ moto.nombre }}
+      </h1>
+      <p style="color:var(--color-muted);font-size:1rem;">{{ moto.marca }}</p>
+    </div>
+  </div>
+
+  <!-- Contenido detalle -->
+  <div class="bike-detail__content">
+    <div class="bike-detail__grid">
+
+      <!-- Columna info -->
+      <div>
+        <h2 class="section__title" style="font-size:1.4rem;">Descripción</h2>
+        <div class="glow-line"></div>
+        <p style="color:var(--color-muted);line-height:1.8;margin-top:1rem;">
+          {{ moto.descripcion }}
+        </p>
+
+        <hr class="divider">
+
+        <!-- Barras de estadísticas -->
+        <h3 style="font-family:var(--font-title);font-size:1rem;text-transform:uppercase;
+                   letter-spacing:.08em;margin-bottom:1rem;color:var(--color-text);">
+          Estadísticas de rendimiento
+        </h3>
+        <div class="speed-bar">
+          <div class="speed-bar__item">
+            <span class="speed-bar__label">Velocidad</span>
+            <div class="speed-bar__track">
+              <div class="speed-bar__fill" data-speed="{{ moto.velocidad }}"></div>
+            </div>
+            <span class="speed-bar__value">{{ moto.velocidad }}</span>
+          </div>
+          <div class="speed-bar__item">
+            <span class="speed-bar__label">Aceleración</span>
+            <div class="speed-bar__track">
+              <div class="speed-bar__fill" data-speed="{{ moto.aceleracion }}"></div>
+            </div>
+            <span class="speed-bar__value">{{ moto.aceleracion }}</span>
+          </div>
+          <div class="speed-bar__item">
+            <span class="speed-bar__label">Manejo</span>
+            <div class="speed-bar__track">
+              <div class="speed-bar__fill" data-speed="{{ moto.manejo }}"></div>
+            </div>
+            <span class="speed-bar__value">{{ moto.manejo }}</span>
+          </div>
+          <div class="speed-bar__item">
+            <span class="speed-bar__label">Frenado</span>
+            <div class="speed-bar__track">
+              <div class="speed-bar__fill" data-speed="{{ moto.frenado }}"></div>
+            </div>
+            <span class="speed-bar__value">{{ moto.frenado }}</span>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Especificaciones técnicas -->
+        <h3 style="font-family:var(--font-title);font-size:1rem;text-transform:uppercase;
+                   letter-spacing:.08em;margin-bottom:1rem;color:var(--color-text);">
+          Especificaciones
+        </h3>
+        <table class="specs-table">
+          <tbody>
+            <tr>
+              <td>Fabricante</td>
+              <td>{{ moto.marca }}</td>
+            </tr>
+            <tr>
+              <td>Categoría</td>
+              <td>{{ moto.categoria }}</td>
+            </tr>
+            <tr>
+              <td>Velocidad máx.</td>
+              <td>{{ moto.velocidad_kmh }} km/h</td>
+            </tr>
+            <tr>
+              <td>Tracción</td>
+              <td>{{ moto.traccion }}</td>
+            </tr>
+            <tr>
+              <td>Asientos</td>
+              <td>{{ moto.asientos }}</td>
+            </tr>
+            <tr>
+              <td>Personalizable</td>
+              <td>{{ moto.personalizable|yesno:"Sí,No" }}</td>
+            </tr>
+            <tr>
+              <td>Disponible en</td>
+              <td>{{ moto.disponible_en }}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:2rem;">
+          <a href="{% url 'comparacion' %}" class="btn btn--outline">
+            <i class="ri-scales-3-line"></i> Comparar con modelo real
+          </a>
+        </div>
+      </div>
+
+      <!-- Sidebar de compra -->
+      <div>
+        <div class="purchase-panel">
+          <div class="purchase-panel__price">GTA\$ {{ moto.precio }}</div>
+          <div class="purchase-panel__label">Precio en el juego</div>
+
+          {% if moto.precio_descuento %}
+          <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;">
+            <span style="color:var(--color-muted);text-decoration:line-through;font-size:.9rem;">
+              GTA\$ {{ moto.precio_normal }}
+            </span>
+            <span class="badge badge--red">-{{ moto.descuento }}%</span>
+          </div>
+          {% endif %}
+
+          <hr class="divider" style="margin:1rem 0;">
+
+          <!-- Lugar de compra en el juego -->
+          <p style="color:var(--color-muted);font-size:.88rem;margin-bottom:1rem;">
+            <i class="ri-store-2-line"></i> Disponible en: <strong style="color:var(--color-text);">{{ moto.disponible_en }}</strong>
+          </p>
+
+          <button
+            type="button"
+            id="detail-fav-btn"
+            class="btn btn--primary"
+            data-slug="{{ moto.slug }}"
+            style="width:100%;justify-content:center;margin-bottom:.8rem;"
+          >
+            <i class="ri-star-line"></i> Añadir a favoritos
+          </button>
+          <a href="{% url 'preventa' %}" class="btn btn--danger" style="width:100%;justify-content:center;">
+            <i class="ri-flashlight-line"></i> Ver en Preventa
+          </a>
+
+          <hr class="divider" style="margin:1rem 0;">
+
+          <div style="display:flex;flex-direction:column;gap:.6rem;">
+            <div style="display:flex;justify-content:space-between;">
+              <span style="color:var(--color-muted);font-size:.88rem;">Ranking velocidad</span>
+              <span style="color:var(--color-primary);font-family:var(--font-title);font-size:.9rem;">#{{ moto.ranking }}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;">
+              <span style="color:var(--color-muted);font-size:.88rem;">Clase</span>
+              <span class="badge badge--gold">{{ moto.clase }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Galería placeholder -->
+        <div style="margin-top:1.5rem;">
+          <h4 style="font-family:var(--font-title);font-size:.85rem;text-transform:uppercase;
+                     letter-spacing:.1em;color:var(--color-primary);margin-bottom:1rem;">
+            Galería
+          </h4>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;">
+            <div style="height:100px;background:linear-gradient(135deg,#1a1a2e,#16213e);
+                        border-radius:6px;display:flex;align-items:center;justify-content:center;
+                        color:var(--color-border);font-size:2rem;border:1px solid var(--color-border);">
+              📷
+            </div>
+            <div style="height:100px;background:linear-gradient(135deg,#1a1a2e,#16213e);
+                        border-radius:6px;display:flex;align-items:center;justify-content:center;
+                        color:var(--color-border);font-size:2rem;border:1px solid var(--color-border);">
+              📷
+            </div>
+          </div>
+          <p style="color:var(--color-muted);font-size:.75rem;margin-top:.5rem;text-align:center;">
+            <!-- Reemplaza los placeholders con imágenes reales -->
+            Añade capturas en static/img/motos/{{ moto.slug }}/
+          </p>
+        </div>
+
+      </div><!-- /sidebar -->
+
+    </div><!-- /bike-detail__grid -->
+  </div><!-- /bike-detail__content -->
+</div>
+
+<!-- Navegación de vuelta -->
+<div style="padding:2rem;text-align:center;">
+  <a href="{% url 'marca_detalle' moto.marca_slug %}" class="btn btn--outline">
+    <i class="ri-arrow-left-line"></i> Volver a {{ moto.marca }}
+  </a>
+</div>
+
+{% endblock %}
+

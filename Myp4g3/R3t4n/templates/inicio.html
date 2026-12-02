@@ -1,0 +1,328 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Inicio — MotoVerse GTA{% endblock %}
+
+{% block content %}
+
+<!-- ═══════════════════════════════════════════
+     HERO / BANNER PRINCIPAL
+═══════════════════════════════════════════ -->
+<section class="hero" aria-label="Bienvenida">
+
+  <!-- ── FONDO PERSONALIZABLE ──
+       Coloca tu imagen en: R3t4n/static/img/hero-bg.jpg
+       El CSS en styles.css ya la referencia: background-image: url('../img/hero-bg.jpg')
+       Si no tienes imagen, verás el fondo oscuro por defecto.
+  -->
+  <div class="hero__bg"></div>
+  <div class="hero__overlay"></div>
+
+  <div class="hero__content">
+    <span class="hero__badge">GTA Online • Motocicletas • Catálogo Oficial</span>
+
+    <h1 class="hero__title">
+      Las motos más<br>
+      <span class="highlight">rápidas</span> del juego
+    </h1>
+
+    <p class="hero__subtitle">
+      Explora el catálogo completo de motocicletas de GTA Online.
+      Desde la <strong>Hakuchou Drag</strong> hasta las chopper más icónicas —
+      todo en un solo lugar.
+    </p>
+
+    <div class="hero__cta">
+      <a href="{% url 'marcas' %}" class="btn btn--primary">
+        <i class="ri-shield-star-line"></i> Ver Catálogo
+      </a>
+      <a href="{% url 'preventa' %}" class="btn btn--danger">
+        <i class="ri-flashlight-line"></i> Preventa
+      </a>
+      <a href="{% url 'comparacion' %}" class="btn btn--outline">
+        <i class="ri-scales-3-line"></i> Comparar
+      </a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════
+     DESTACADAS — Motos más rápidas
+═══════════════════════════════════════════ -->
+<section class="section" aria-label="Motos destacadas">
+  <div class="container">
+
+    <div class="section__header reveal">
+      <span class="section__label">Top Speed</span>
+      <h2 class="section__title">Las más <span class="highlight">rápidas</span></h2>
+      <div class="glow-line glow-line--center"></div>
+      <p class="section__desc">
+        Las motocicletas de dos ruedas con mejor rendimiento en GTA Online, probadas en circuito.
+      </p>
+    </div>
+
+    <!-- Acordeón de categorías con lista de motos -->
+    <div class="accordion" id="topBikes">
+
+      <!-- Supersport -->
+      <div class="accordion__item reveal reveal-delay-1">
+        <button class="accordion__header" aria-expanded="false">
+          <span><i class="ri-thunderstorms-line" style="color:var(--color-primary);margin-right:.6rem;"></i>Supersport — Las más rápidas</span>
+          <span class="accordion__icon">▾</span>
+        </button>
+        <div class="accordion__body">
+          <ul class="accordion__list">
+            <li>
+              <a href="{% url 'moto_detalle' 'hakuchou-drag' %}">
+                <span class="bike-icon">⚡</span>
+                <span>
+                  <strong>Western Hakuchou Drag</strong>
+                  <small style="color:var(--color-muted);display:block;">La más rápida · Dragster · \$976,000</small>
+                </span>
+                <span class="badge badge--gold" style="margin-left:auto;">TOP 1</span>
+              </a>
+            </li>
+            <li>
+              <a href="{% url 'moto_detalle' 'bati-801rr' %}">
+                <span class="bike-icon">🏍️</span>
+                <span>
+                  <strong>Pegassi Bati 801RR</strong>
+                  <small style="color:var(--color-muted);display:block;">Supersport clásica · \$15,000</small>
+                </span>
+                <span class="badge badge--gold">TOP 2</span>
+              </a>
+            </li>
+            <li>
+              <a href="{% url 'moto_detalle' 'hakuchou' %}">
+                <span class="bike-icon">⚡</span>
+                <span>
+                  <strong>Western Hakuchou</strong>
+                  <small style="color:var(--color-muted);display:block;">Supersport · \$82,000</small>
+                </span>
+                <span class="badge badge--gold">TOP 3</span>
+              </a>
+            </li>
+            <li>
+              <a href="{% url 'moto_detalle' 'shotaro' %}">
+                <span class="bike-icon">🌀</span>
+                <span>
+                  <strong>Nagasaki Shotaro</strong>
+                  <small style="color:var(--color-muted);display:block;">Futurista · \$2,225,000</small>
+                </span>
+                <span class="badge badge--gold">TOP 4</span>
+              </a>
+            </li>
+            <li>
+              <a href="{% url 'moto_detalle' 'deathbike' %}">
+                <span class="bike-icon">💀</span>
+                <span>
+                  <strong>Western Deathbike (Future Shock)</strong>
+                  <small style="color:var(--color-muted);display:block;">Arena War · \$1,269,000</small>
+                </span>
+                <span class="badge badge--red">ARENA</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sport / Custom -->
+      <div class="accordion__item reveal reveal-delay-2">
+        <button class="accordion__header" aria-expanded="false">
+          <span><i class="ri-roadster-line" style="color:var(--color-primary);margin-right:.6rem;"></i>Sport / Custom</span>
+          <span class="accordion__icon">▾</span>
+        </button>
+        <div class="accordion__body">
+          <ul class="accordion__list">
+            <li>
+              <a href="{% url 'moto_detalle' 'bati-801' %}">
+                <span class="bike-icon">🏍️</span>
+                <span>
+                  <strong>Pegassi Bati 801</strong>
+                  <small style="color:var(--color-muted);display:block;">Sport · \$15,000</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="{% url 'moto_detalle' 'vindicator' %}">
+                <span class="bike-icon">🔵</span>
+                <span>
+                  <strong>Dinka Vindicator</strong>
+                  <small style="color:var(--color-muted);display:block;">Sport · \$22,000</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="{% url 'moto_detalle' 'double-t' %}">
+                <span class="bike-icon">🏍️</span>
+                <span>
+                  <strong>LCC Pegasus (Double T)</strong>
+                  <small style="color:var(--color-muted);display:block;">Cruiser · \$16,000</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="{% url 'moto_detalle' 'vortex' %}">
+                <span class="bike-icon">🌪️</span>
+                <span>
+                  <strong>Shitzu Vortex</strong>
+                  <small style="color:var(--color-muted);display:block;">Hover · Oppressor MK I</small>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Chopper / Cruiser -->
+      <div class="accordion__item reveal reveal-delay-3">
+        <button class="accordion__header" aria-expanded="false">
+          <span><i class="ri-star-line" style="color:var(--color-primary);margin-right:.6rem;"></i>Chopper & Cruiser</span>
+          <span class="accordion__icon">▾</span>
+        </button>
+        <div class="accordion__body">
+          <ul class="accordion__list">
+            <li>
+              <a href="{% url 'moto_detalle' 'daemon' %}">
+                <span class="bike-icon">😈</span>
+                <span>
+                  <strong>Western Daemon</strong>
+                  <small style="color:var(--color-muted);display:block;">Chopper · \$82,000</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="{% url 'moto_detalle' 'zombie-chopper' %}">
+                <span class="bike-icon">🧟</span>
+                <span>
+                  <strong>Western Zombie Chopper</strong>
+                  <small style="color:var(--color-muted);display:block;">Chopper · \$149,000</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="{% url 'moto_detalle' 'hexer' %}">
+                <span class="bike-icon">🔮</span>
+                <span>
+                  <strong>Western Hexer</strong>
+                  <small style="color:var(--color-muted);display:block;">Chopper · \$15,000</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="{% url 'moto_detalle' 'sovereign' %}">
+                <span class="bike-icon">👑</span>
+                <span>
+                  <strong>Western Sovereign</strong>
+                  <small style="color:var(--color-muted);display:block;">Cruiser · \$20,000</small>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Dirt / Offroad (enlace) -->
+      <div class="accordion__item reveal reveal-delay-4">
+        <button class="accordion__header" aria-expanded="false">
+          <span><i class="ri-landscape-line" style="color:var(--color-primary);margin-right:.6rem;"></i>Dirt & Offroad</span>
+          <span class="accordion__icon">▾</span>
+        </button>
+        <div class="accordion__body">
+          <ul class="accordion__list">
+            <li>
+              <a href="{% url 'moto_detalle' 'sanchez' %}">
+                <span class="bike-icon">🏔️</span>
+                <span>
+                  <strong>Maibatsu Sanchez</strong>
+                  <small style="color:var(--color-muted);display:block;">Dirt Bike · \$8,000</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="{% url 'moto_detalle' 'manchez-scout' %}">
+                <span class="bike-icon">🏕️</span>
+                <span>
+                  <strong>Western Manchez Scout</strong>
+                  <small style="color:var(--color-muted);display:block;">Scout · \$225,000</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="{% url 'offroad' %}" style="color:var(--color-accent);">
+                <span class="bike-icon">🚗</span>
+                <span>
+                  <strong>Ver vehículos offroad (Outlaw, etc.)</strong>
+                  <small style="color:var(--color-muted);display:block;">Incluyendo vehículos recreativos</small>
+                </span>
+                <i class="ri-external-link-line" style="margin-left:auto;"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div><!-- /accordion -->
+
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="{% url 'marcas' %}" class="btn btn--outline">
+        <i class="ri-grid-line"></i> Ver catálogo completo por marcas
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     STATS / DATOS RÁPIDOS
+═══════════════════════════════════════════ -->
+<section class="section section--alt" aria-label="Estadísticas">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;text-align:center;">
+
+      <div class="reveal">
+        <div style="font-family:var(--font-title);font-size:3rem;font-weight:900;color:var(--color-primary);">+30</div>
+        <div style="color:var(--color-muted);font-size:.9rem;text-transform:uppercase;letter-spacing:.1em;">Motos en catálogo</div>
+      </div>
+
+      <div class="reveal reveal-delay-1">
+        <div style="font-family:var(--font-title);font-size:3rem;font-weight:900;color:var(--color-primary);">8</div>
+        <div style="color:var(--color-muted);font-size:.9rem;text-transform:uppercase;letter-spacing:.1em;">Marcas registradas</div>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div style="font-family:var(--font-title);font-size:3rem;font-weight:900;color:var(--color-primary);">214</div>
+        <div style="color:var(--color-muted);font-size:.9rem;text-transform:uppercase;letter-spacing:.1em;">km/h máximos</div>
+      </div>
+
+      <div class="reveal reveal-delay-3">
+        <div style="font-family:var(--font-title);font-size:3rem;font-weight:900;color:var(--color-primary);">#1</div>
+        <div style="color:var(--color-muted);font-size:.9rem;text-transform:uppercase;letter-spacing:.1em;">Hakuchou Drag</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CTA PREVENTA
+═══════════════════════════════════════════ -->
+<section class="section" aria-label="Preventa">
+  <div class="container" style="text-align:center;">
+    <span class="section__label">Oferta limitada</span>
+    <h2 class="section__title reveal">Preventa <span class="highlight">Exclusiva</span></h2>
+    <div class="glow-line glow-line--center"></div>
+    <p class="section__desc reveal">
+      Reserva las motos más esperadas antes de su lanzamiento oficial y obtén precios especiales.
+    </p>
+    <div style="margin-top:2rem;">
+      <a href="{% url 'preventa' %}" class="btn btn--danger reveal">
+        <i class="ri-flashlight-line"></i> Ver ofertas de preventa
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+

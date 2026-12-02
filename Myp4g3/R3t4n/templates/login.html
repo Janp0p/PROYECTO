@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Iniciar Sesión — MotoVerse GTA{% endblock %}
+
+{% block extra_css %}
+<style>
+  .login-page {
+    min-height: calc(100vh - 80px);
+    display: grid;
+    place-items: center;
+    padding: 6rem 1.5rem 3rem;
+    background: radial-gradient(circle at top center, rgba(230, 200, 75, 0.08), transparent 60%);
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 2.5rem 2rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), var(--shadow-glow);
+  }
+
+  .login-card__header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .login-card__badge {
+    display: inline-block;
+    font-family: var(--font-title);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    border: 1px solid rgba(230, 200, 75, 0.35);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+  }
+
+  .login-card__title {
+    font-family: var(--font-title);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 0.35rem;
+  }
+
+  .login-card__subtitle {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+  }
+
+  .login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .login-field__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .login-field label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text);
+    letter-spacing: 0.03em;
+  }
+
+  .login-field__forgot {
+    font-size: 0.82rem;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .login-field__forgot:hover {
+    text-decoration: underline;
+  }
+
+  .login-input {
+    width: 100%;
+    padding: 0.7rem 0.95rem;
+    background: var(--color-surface2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+
+  .login-input:focus-visible {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(230, 200, 75, 0.2);
+  }
+
+  .login-input:user-invalid {
+    border-color: var(--color-accent);
+  }
+
+  .password-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .password-box .login-input {
+    padding-right: 3.25rem;
+  }
+
+  .password-toggle {
+    position: absolute;
+    right: 0.6rem;
+    background: transparent;
+    border: none;
+    color: var(--color-muted);
+    cursor: pointer;
+    padding: 0.35rem;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color var(--transition);
+  }
+
+  .password-toggle:hover,
+  .password-toggle:focus-visible {
+    color: var(--color-primary);
+    outline: none;
+  }
+
+  .login-remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+
+  .login-remember input {
+    accent-color: var(--color-primary);
+  }
+
+  .login-alert {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    border: 1px solid transparent;
+  }
+
+  .login-alert--error {
+    background: rgba(255, 62, 62, 0.12);
+    border-color: rgba(255, 62, 62, 0.4);
+    color: #ff8a8a;
+  }
+
+  .login-alert--success {
+    background: rgba(230, 200, 75, 0.12);
+    border-color: rgba(230, 200, 75, 0.45);
+    color: var(--color-primary);
+  }
+
+  .login-submit {
+    width: 100%;
+    justify-content: center;
+    margin-top: 0.25rem;
+    font-family: var(--font-title);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="login-page" aria-labelledby="login-title">
+  <div class="login-card">
+    <header class="login-card__header">
+      <span class="login-card__badge">MotoVerse Club</span>
+      <h1 id="login-title" class="login-card__title">Iniciar <span class="highlight">Sesión</span></h1>
+      <p class="login-card__subtitle">Accede a tu garaje y preventas exclusivas</p>
+    </header>
+
+    {% if error %}
+      <div class="login-alert login-alert--error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    {% if success %}
+      <div class="login-alert login-alert--success" role="status">{{ success }}</div>
+    {% endif %}
+
+    <form method="post" action="{% url 'login' %}" class="login-form" id="login-form">
+      {% csrf_token %}
+
+      <div class="login-field">
+        <label for="email">Correo electrónico</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="login-input"
+          autocomplete="username"
+          placeholder="piloto@motoverse.gta"
+          value="{{ email|default:'' }}"
+          required
+        />
+      </div>
+
+      <div class="login-field">
+        <div class="login-field__row">
+          <label for="password">Contraseña</label>
+          <a href="#recuperar" class="login-field__forgot">¿Olvidaste tu contraseña?</a>
+        </div>
+        <div class="password-box">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="login-input"
+            autocomplete="current-password"
+            placeholder="••••••••"
+            minlength="8"
+            required
+          />
+          <button
+            type="button"
+            id="toggle-password"
+            class="password-toggle"
+            aria-label="Mostrar contraseña"
+            aria-pressed="false"
+          >
+            <i class="ri-eye-line" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <label class="login-remember">
+        <input type="checkbox" name="remember" />
+        <span>Recordar mi sesión</span>
+      </label>
+
+      <button type="submit" class="btn btn--primary login-submit">
+        <i class="ri-login-box-line"></i> Entrar al Garaje
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const toggleBtn = document.getElementById("toggle-password");
+    const passwordInput = document.getElementById("password");
+    if (!toggleBtn || !passwordInput) return;
+
+    toggleBtn.addEventListener("click", () => {
+      const show = passwordInput.type === "password";
+      passwordInput.type = show ? "text" : "password";
+      toggleBtn.setAttribute("aria-pressed", String(show));
+      toggleBtn.setAttribute("aria-label", show ? "Ocultar contraseña" : "Mostrar contraseña");
+      toggleBtn.innerHTML = show
+        ? '<i class="ri-eye-off-line" aria-hidden="true"></i>'
+        : '<i class="ri-eye-line" aria-hidden="true"></i>';
+    });
+  });
+</script>
+{% endblock %}

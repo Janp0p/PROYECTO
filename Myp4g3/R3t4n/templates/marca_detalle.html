@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ marca.nombre }} — MotoVerse GTA{% endblock %}
+
+{% block content %}
+
+<div style="padding-top:100px;"></div>
+
+<!-- Hero de la marca -->
+<section class="section section--alt">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:2rem;">
+      <span style="font-size:3.5rem;">{{ marca.emoji }}</span>
+      <div>
+        <span class="section__label">{{ marca.categoria }}</span>
+        <h1 class="section__title" style="margin-bottom:.2rem;">{{ marca.nombre }}</h1>
+        <div class="glow-line"></div>
+        <p style="color:var(--color-muted);max-width:500px;">{{ marca.descripcion }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Catálogo de la marca -->
+<section class="section">
+  <div class="container">
+
+    <div class="section__header">
+      <h2 class="section__title">Modelos <span class="highlight">disponibles</span></h2>
+    </div>
+
+    <div class="bikes-grid">
+      {% for moto in motos %}
+      <a href="{% url 'moto_detalle' moto.slug %}" class="bike-card reveal">
+        <div class="bike-card__img-placeholder">{{ moto.emoji }}</div>
+        <div class="bike-card__body">
+          <div class="bike-card__category">{{ moto.categoria }}</div>
+          <div class="bike-card__name">{{ moto.nombre }}</div>
+
+          <!-- Barras de stats -->
+          <div class="speed-bar" style="margin-top:.8rem;">
+            <div class="speed-bar__item">
+              <span class="speed-bar__label">Velocidad</span>
+              <div class="speed-bar__track">
+                <div class="speed-bar__fill" data-speed="{{ moto.velocidad }}"></div>
+              </div>
+              <span class="speed-bar__value">{{ moto.velocidad }}</span>
+            </div>
+            <div class="speed-bar__item">
+              <span class="speed-bar__label">Aceler.</span>
+              <div class="speed-bar__track">
+                <div class="speed-bar__fill" data-speed="{{ moto.aceleracion }}"></div>
+              </div>
+              <span class="speed-bar__value">{{ moto.aceleracion }}</span>
+            </div>
+            <div class="speed-bar__item">
+              <span class="speed-bar__label">Manejo</span>
+              <div class="speed-bar__track">
+                <div class="speed-bar__fill" data-speed="{{ moto.manejo }}"></div>
+              </div>
+              <span class="speed-bar__value">{{ moto.manejo }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="bike-card__footer">
+          <span class="bike-card__price">GTA\$ {{ moto.precio }}</span>
+          <span style="color:var(--color-primary);font-size:.85rem;">Ver detalles →</span>
+        </div>
+      </a>
+      {% empty %}
+      <p style="color:var(--color-muted);grid-column:1/-1;text-align:center;padding:2rem;">
+        No hay motos registradas para esta marca aún. Vuelve pronto.
+      </p>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<div style="text-align:center;padding:2rem;">
+  <a href="{% url 'marcas' %}" class="btn btn--outline">
+    <i class="ri-arrow-left-line"></i> Volver a todas las marcas
+  </a>
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Visión — MotoVerse GTA{% endblock %}
+
+{% block content %}
+
+<div style="padding-top:100px;"></div>
+
+<!-- Hero Visión -->
+<section class="section section--alt">
+  <div class="container" style="text-align:center;max-width:700px;margin:0 auto;">
+    <span class="section__label">Sobre Nosotros</span>
+    <h1 class="section__title">
+      Nuestra <span class="highlight">Visión</span>
+    </h1>
+    <div class="glow-line glow-line--center"></div>
+    <p style="color:var(--color-muted);line-height:1.9;margin-top:1.2rem;">
+      MotoVerse nació de la pasión por las dos ruedas y el mundo de GTA Online.
+      Somos la referencia definitiva en motos virtuales: catálogo, comparativas,
+      estadísticas y comunidad — todo en un solo portal.
+    </p>
+  </div>
+</section>
+
+<!-- Misión y Valores -->
+<section class="section">
+  <div class="container">
+    <div class="vision-grid">
+
+      <!-- Puntos de visión -->
+      <div class="vision-points">
+
+        <div class="vision-point reveal">
+          <div class="vision-point__icon">⚡</div>
+          <div class="vision-point__text">
+            <h4>Velocidad ante todo</h4>
+            <p>
+              Seleccionamos y catalogamos solo las motocicletas con mejor rendimiento en GTA Online.
+              La Hakuchou Drag no es solo una moto — es una declaración de intenciones.
+            </p>
+          </div>
+        </div>
+
+        <div class="vision-point reveal reveal-delay-1">
+          <div class="vision-point__icon">🎯</div>
+          <div class="vision-point__text">
+            <h4>Información precisa</h4>
+            <p>
+              Cada estadística, precio y especificación de nuestro catálogo es verificada
+              directamente en el juego. Sin rumores, sin datos desactualizados.
+            </p>
+          </div>
+        </div>
+
+        <div class="vision-point reveal reveal-delay-2">
+          <div class="vision-point__icon">🌐</div>
+          <div class="vision-point__text">
+            <h4>Comunidad global</h4>
+            <p>
+              Conectamos a fanáticos de las motos de GTA Online de todo el mundo.
+              Compartimos guías, comparativas y las últimas novedades del juego.
+            </p>
+          </div>
+        </div>
+
+        <div class="vision-point reveal reveal-delay-3">
+          <div class="vision-point__icon">🔮</div>
+          <div class="vision-point__text">
+            <h4>Siempre actualizado</h4>
+            <p>
+              Monitoreamos cada actualización de Rockstar Games para mantener
+              nuestro catálogo al día con las nuevas motos y cambios de precio.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Imagen de visión -->
+      <div class="vision-image reveal">
+        <!--
+          PERSONALIZA:
+          Coloca tu imagen en static/img/vision.jpg y reemplaza el placeholder:
+          <img src="{% static 'img/vision.jpg' %}" alt="Visión MotoVerse" style="width:100%;height:360px;object-fit:cover;">
+        -->
+        <div class="vision-image__placeholder">🏍️</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Números / Stats -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__header">
+      <h2 class="section__title">En <span class="highlight">Números</span></h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;text-align:center;">
+
+      <div class="reveal" style="background:var(--color-surface2);border:1px solid var(--color-border);
+                                   border-radius:var(--radius);padding:2rem;">
+        <div style="font-family:var(--font-title);font-size:3rem;font-weight:900;color:var(--color-primary);">+30</div>
+        <div style="color:var(--color-muted);margin-top:.4rem;">Motos catalogadas</div>
+      </div>
+
+      <div class="reveal reveal-delay-1" style="background:var(--color-surface2);border:1px solid var(--color-border);
+                                                 border-radius:var(--radius);padding:2rem;">
+        <div style="font-family:var(--font-title);font-size:3rem;font-weight:900;color:var(--color-primary);">8</div>
+        <div style="color:var(--color-muted);margin-top:.4rem;">Marcas registradas</div>
+      </div>
+
+      <div class="reveal reveal-delay-2" style="background:var(--color-surface2);border:1px solid var(--color-border);
+                                                 border-radius:var(--radius);padding:2rem;">
+        <div style="font-family:var(--font-title);font-size:3rem;font-weight:900;color:var(--color-primary);">100%</div>
+        <div style="color:var(--color-muted);margin-top:.4rem;">Datos verificados</div>
+      </div>
+
+      <div class="reveal reveal-delay-3" style="background:var(--color-surface2);border:1px solid var(--color-border);
+                                                 border-radius:var(--radius);padding:2rem;">
+        <div style="font-family:var(--font-title);font-size:3rem;font-weight:900;color:var(--color-primary);">24/7</div>
+        <div style="color:var(--color-muted);margin-top:.4rem;">Disponible siempre</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Manifiesto / Quote -->
+<section class="section">
+  <div class="container" style="max-width:700px;text-align:center;">
+    <blockquote style="border-left:4px solid var(--color-primary);
+                       padding:1.5rem 2rem;
+                       background:var(--color-surface2);
+                       border-radius:0 var(--radius) var(--radius) 0;
+                       text-align:left;">
+      <p style="font-family:var(--font-title);font-size:1.3rem;font-weight:700;
+                color:var(--color-text);line-height:1.6;margin-bottom:1rem;">
+        "No se trata solo de llegar primero.<br>
+        Se trata de llegar <span style="color:var(--color-primary);">con estilo</span>."
+      </p>
+      <footer style="color:var(--color-muted);font-size:.88rem;">
+        — MotoVerse GTA, <cite>Manifiesto fundacional</cite>
+      </footer>
+    </blockquote>
+  </div>
+</section>
+
+{% endblock %}
+
