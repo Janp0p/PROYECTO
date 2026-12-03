@@ -29,9 +29,9 @@ MARCAS_DATA = {
         'emoji':       '🏍️',
         'categoria':   'Americana · Chopper / Supersport',
         'descripcion': (
-            'Western es la marca más icónica de GTA Online. '
-            'Fabrica desde choppers clásicos hasta la dragster más rápida del juego, '
-            'la legendaria Hakuchou Drag.'
+            'Western es la marca más icónica de choppers en GTA Online. '
+            'Fabrica desde choppers clásicos hasta motos de gran carácter como la '
+            'Daemon, Nightblade, Zombie Chopper y Deathbike.'
         ),
     },
     'pegassi': {
@@ -92,8 +92,8 @@ MARCAS_DATA = {
         'emoji':       '🌊',
         'categoria':   'Japonesa · Sport / Hover / Especial',
         'descripcion': (
-            'Shitzu produce desde motos clásicas como la PCJ 600 hasta vehículos '
-            'experimentales como el Vortex hover. Una marca de gran diversidad.'
+            'Shitzu produce desde motos clásicas como la PCJ 600 hasta la dragster '
+            'más rápida del juego, la legendaria Hakuchou Drag, además de la Hakuchou.'
         ),
     },
     'principe': {
@@ -109,12 +109,12 @@ MARCAS_DATA = {
 }
 
 MOTOS_DATA = {
-    # ── WESTERN ──
+    # ── SHITZU ──
     'hakuchou-drag': {
         'slug':          'hakuchou-drag',
-        'nombre':        'Western Hakuchou Drag',
-        'marca':         'Western Motorcycle Company',
-        'marca_slug':    'western',
+        'nombre':        'Shitzu Hakuchou Drag',
+        'marca':         'Shitzu',
+        'marca_slug':    'shitzu',
         'emoji':         '⚡',
         'categoria':     'Supersport · Dragster',
         'clase':         'Moto',
@@ -171,9 +171,9 @@ MOTOS_DATA = {
     },
     'hakuchou': {
         'slug':          'hakuchou',
-        'nombre':        'Western Hakuchou',
-        'marca':         'Western Motorcycle Company',
-        'marca_slug':    'western',
+        'nombre':        'Shitzu Hakuchou',
+        'marca':         'Shitzu',
+        'marca_slug':    'shitzu',
         'emoji':         '⚡',
         'categoria':     'Supersport',
         'clase':         'Moto',
