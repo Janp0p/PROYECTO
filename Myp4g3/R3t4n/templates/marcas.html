@@ -26,7 +26,83 @@
 <section class="section">
   <div class="container">
 
+    {% if request.session.user_email %}
+    <details style="margin-bottom:2rem;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius);padding:1.25rem 1.5rem;">
+      <summary style="cursor:pointer;font-family:var(--font-title);color:var(--color-primary);font-size:1rem;letter-spacing:.05em;text-transform:uppercase;">
+        + Agregar nueva marca
+      </summary>
+      <form method="post" action="{% url 'marcas' %}" style="margin-top:1.25rem;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+        {% csrf_token %}
+        <div style="display:flex;flex-direction:column;gap:.35rem;">
+          <label for="marca-nombre" style="font-size:.85rem;color:var(--color-muted);">Nombre de la marca *</label>
+          <input type="text" id="marca-nombre" name="nombre" required placeholder="Ej. Principe" style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.35rem;">
+          <label for="marca-emoji" style="font-size:.85rem;color:var(--color-muted);">Emoji</label>
+          <input type="text" id="marca-emoji" name="emoji" placeholder="🏍️" value="🏍️" style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.35rem;">
+          <label for="marca-categoria" style="font-size:.85rem;color:var(--color-muted);">Categoría *</label>
+          <input type="text" id="marca-categoria" name="categoria" required placeholder="Ej. Italiana · Supersport" style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.35rem;grid-column:1/-1;">
+          <label for="marca-desc" style="font-size:.85rem;color:var(--color-muted);">Descripción *</label>
+          <textarea id="marca-desc" name="descripcion" rows="2" required placeholder="Describe la marca y sus modelos..." style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);"></textarea>
+        </div>
+        <div style="grid-column:1/-1;">
+          <button type="submit" class="btn btn--primary">Guardar marca</button>
+        </div>
+      </form>
+    </details>
+    {% endif %}
+
     <div class="bikes-grid">
+
+      {% for marca in custom_marcas %}
+      <div style="display:flex;flex-direction:column;gap:.5rem;">
+        <a href="{% url 'marca_detalle' marca.slug %}" class="bike-card reveal" style="flex:1;">
+          <div class="bike-card__img-placeholder" style="background:linear-gradient(135deg,#14141f,#26263a);">{{ marca.emoji }}</div>
+          <div class="bike-card__body">
+            <div class="bike-card__category">{{ marca.categoria }}</div>
+            <div class="bike-card__name">{{ marca.nombre }}</div>
+            <p style="color:var(--color-muted);font-size:.88rem;margin-top:.5rem;">
+              {{ marca.descripcion|truncatechars:90 }}
+            </p>
+          </div>
+          <div class="bike-card__footer">
+            <span class="badge badge--gold">Comunidad</span>
+            <span style="color:var(--color-primary);">Ver →</span>
+          </div>
+        </a>
+        {% if request.session.user_email %}
+        <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;">
+          <details style="flex:1;">
+            <summary style="cursor:pointer;background:rgba(230,200,75,0.12);border:1px solid rgba(230,200,75,0.4);color:var(--color-primary);border-radius:6px;padding:.35rem .7rem;font-size:.8rem;text-align:center;">
+              Editar
+            </summary>
+            <form method="post" action="{% url 'marcas' %}" style="margin-top:.5rem;display:grid;gap:.5rem;background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px;padding:.75rem;">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="edit">
+              <input type="hidden" name="slug" value="{{ marca.slug }}">
+              <input type="text" name="nombre" value="{{ marca.nombre }}" required placeholder="Nombre" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">
+              <input type="text" name="emoji" value="{{ marca.emoji }}" placeholder="Emoji" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">
+              <input type="text" name="categoria" value="{{ marca.categoria }}" required placeholder="Categoría" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">
+              <textarea name="descripcion" rows="2" required placeholder="Descripción" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">{{ marca.descripcion }}</textarea>
+              <button type="submit" class="btn btn--primary" style="padding:.4rem .8rem;font-size:.8rem;">Guardar cambios</button>
+            </form>
+          </details>
+          <form method="post" action="{% url 'marcas' %}" style="display:inline;">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="slug" value="{{ marca.slug }}">
+            <button type="submit" onclick="return confirm('¿Eliminar la marca {{ marca.nombre|escapejs }} y todas sus motos?');" style="background:rgba(255,62,62,0.15);border:1px solid rgba(255,62,62,0.45);color:#ff8a8a;border-radius:6px;padding:.35rem .7rem;font-size:.8rem;cursor:pointer;">
+              Eliminar
+            </button>
+          </form>
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
 
       <!-- WESTERN -->
       <a href="{% url 'marca_detalle' 'western' %}" class="bike-card reveal">

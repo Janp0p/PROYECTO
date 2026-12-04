@@ -31,7 +31,6 @@ urlpatterns = [
 
     # Secciones
     path('offroad/',    views.offroad,    name='offroad'),
-    path('preventa/',   views.preventa,   name='preventa'),
     path('vision/',     views.vision,     name='vision'),
     path('comparacion/', views.comparacion, name='comparacion'),
     path('redes/',      views.redes,      name='redes'),

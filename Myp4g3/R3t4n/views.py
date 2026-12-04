@@ -714,18 +714,22 @@ MARCA_MOTOS = {
 
 def get_marca(slug):
     """Retorna datos de una marca dado su slug. Retorna None si no existe."""
-    return MARCAS_DATA.get(slug)
+    from .db_sqlite import get_custom_marca
+    return MARCAS_DATA.get(slug) or get_custom_marca(slug)
 
 
 def get_moto(slug):
     """Retorna datos de una moto dado su slug. Retorna None si no existe."""
-    return MOTOS_DATA.get(slug)
+    from .db_sqlite import get_custom_moto
+    return MOTOS_DATA.get(slug) or get_custom_moto(slug)
 
 
 def get_motos_de_marca(marca_slug):
     """Retorna lista de motos que pertenecen a la marca indicada."""
+    from .db_sqlite import get_custom_motos_by_marca
     slugs = MARCA_MOTOS.get(marca_slug, [])
-    return [MOTOS_DATA[s] for s in slugs if s in MOTOS_DATA]
+    base_motos = [MOTOS_DATA[s] for s in slugs if s in MOTOS_DATA]
+    return base_motos + get_custom_motos_by_marca(marca_slug)
 
 
 # ─────────────────────────────────────────────────────────────
@@ -750,9 +754,44 @@ def marcas(request):
     Template: templates/marcas.html
     URL: /marcas/
     """
+    from django.shortcuts import redirect
+    from .db_sqlite import add_custom_marca, delete_custom_marca, get_custom_marcas, update_custom_marca
+
+    if request.method == 'POST' and request.session.get('user_email'):
+        action = request.POST.get('action', 'add')
+        if action == 'delete':
+            slug = request.POST.get('slug', '').strip()
+            if slug:
+                delete_custom_marca(slug)
+            return redirect('marcas')
+        if action == 'edit':
+            slug = request.POST.get('slug', '').strip()
+            nombre = request.POST.get('nombre', '').strip()
+            emoji = request.POST.get('emoji', '🏍️').strip()
+            categoria = request.POST.get('categoria', '').strip()
+            descripcion = request.POST.get('descripcion', '').strip()
+            if slug and nombre and categoria and descripcion:
+                update_custom_marca(slug, nombre, emoji, categoria, descripcion)
+            return redirect('marcas')
+
+        nombre = request.POST.get('nombre', '').strip()
+        emoji = request.POST.get('emoji', '🏍️').strip()
+        categoria = request.POST.get('categoria', '').strip()
+        descripcion = request.POST.get('descripcion', '').strip()
+        if nombre and categoria and descripcion:
+            add_custom_marca(
+                nombre=nombre,
+                emoji=emoji or '🏍️',
+                categoria=categoria,
+                descripcion=descripcion,
+                created_by=request.session['user_email'],
+            )
+            return redirect('marcas')
+
     context = {
         'page_title': 'Marcas',
         'marcas': list(MARCAS_DATA.values()),
+        'custom_marcas': get_custom_marcas(),
     }
     return render(request, 'marcas.html', context)
 
@@ -762,16 +801,60 @@ def marca_detalle(request, slug):
     Página de detalle de una marca específica con todas sus motos.
     Template: templates/marca_detalle.html
     URL: /marcas/<slug>/
-
-    BACKEND HOOK: Reemplaza get_marca() / get_motos_de_marca()
-    con consultas ORM cuando tengas modelos de base de datos.
     """
+    from django.shortcuts import redirect
+    from .db_sqlite import add_custom_moto, delete_custom_moto, update_custom_moto
+
     marca = get_marca(slug)
 
     # Si la marca no existe, devuelve 404
     if not marca:
         from django.http import Http404
         raise Http404(f"Marca '{slug}' no encontrada.")
+
+    if request.method == 'POST' and request.session.get('user_email'):
+        action = request.POST.get('action', 'add')
+        if action == 'delete_moto':
+            moto_slug = request.POST.get('moto_slug', '').strip()
+            if moto_slug:
+                delete_custom_moto(moto_slug)
+            return redirect('marca_detalle', slug=slug)
+        if action == 'edit_moto':
+            moto_slug = request.POST.get('moto_slug', '').strip()
+            nombre = request.POST.get('nombre', '').strip()
+            categoria = request.POST.get('categoria', '').strip()
+            descripcion = request.POST.get('descripcion', '').strip()
+            velocidad = request.POST.get('velocidad', '').strip()
+            manejo = request.POST.get('manejo', '').strip()
+            aceleracion = request.POST.get('aceleracion', '85').strip()
+            precio = request.POST.get('precio', '$0').strip()
+            caracteristicas = request.POST.get('caracteristicas', '').strip()
+            if moto_slug and nombre and descripcion:
+                update_custom_moto(moto_slug, nombre, categoria, descripcion, velocidad, manejo, aceleracion, precio, caracteristicas)
+            return redirect('marca_detalle', slug=slug)
+
+        nombre = request.POST.get('nombre', '').strip()
+        categoria = request.POST.get('categoria', '').strip()
+        descripcion = request.POST.get('descripcion', '').strip()
+        velocidad = request.POST.get('velocidad', '').strip()
+        manejo = request.POST.get('manejo', '').strip()
+        aceleracion = request.POST.get('aceleracion', '85').strip()
+        precio = request.POST.get('precio', '$0').strip()
+        caracteristicas = request.POST.get('caracteristicas', '').strip()
+        if nombre and descripcion:
+            add_custom_moto(
+                marca_slug=slug,
+                nombre=nombre,
+                categoria=categoria,
+                descripcion=descripcion,
+                velocidad=velocidad,
+                manejo=manejo,
+                aceleracion=aceleracion,
+                precio=precio,
+                caracteristicas=caracteristicas,
+                created_by=request.session['user_email'],
+            )
+            return redirect('marca_detalle', slug=slug)
 
     motos = get_motos_de_marca(slug)
 
@@ -811,8 +894,52 @@ def offroad(request):
     Template: templates/offroad.html
     URL: /offroad/
     """
+    from django.shortcuts import redirect
+    from .db_sqlite import add_custom_offroad, delete_custom_offroad, get_custom_offroad, update_custom_offroad
+
+    if request.method == 'POST' and request.session.get('user_email'):
+        action = request.POST.get('action', 'add')
+        if action == 'delete':
+            off_slug = request.POST.get('slug', '').strip()
+            if off_slug:
+                delete_custom_offroad(off_slug)
+            return redirect('offroad')
+        if action == 'edit':
+            off_slug = request.POST.get('slug', '').strip()
+            nombre = request.POST.get('nombre', '').strip()
+            categoria = request.POST.get('categoria', '').strip()
+            descripcion = request.POST.get('descripcion', '').strip()
+            velocidad = request.POST.get('velocidad', '').strip()
+            manejo = request.POST.get('manejo', '').strip()
+            precio = request.POST.get('precio', '$0').strip()
+            caracteristicas = request.POST.get('caracteristicas', '').strip()
+            if off_slug and nombre and descripcion:
+                update_custom_offroad(off_slug, nombre, categoria, descripcion, velocidad, manejo, precio, caracteristicas)
+            return redirect('offroad')
+
+        nombre = request.POST.get('nombre', '').strip()
+        categoria = request.POST.get('categoria', '').strip()
+        descripcion = request.POST.get('descripcion', '').strip()
+        velocidad = request.POST.get('velocidad', '').strip()
+        manejo = request.POST.get('manejo', '').strip()
+        precio = request.POST.get('precio', '$0').strip()
+        caracteristicas = request.POST.get('caracteristicas', '').strip()
+        if nombre and descripcion:
+            add_custom_offroad(
+                nombre=nombre,
+                categoria=categoria,
+                descripcion=descripcion,
+                velocidad=velocidad,
+                manejo=manejo,
+                precio=precio,
+                caracteristicas=caracteristicas,
+                created_by=request.session['user_email'],
+            )
+            return redirect('offroad')
+
     context = {
         'page_title': 'Offroad',
+        'custom_offroad': get_custom_offroad(),
     }
     return render(request, 'offroad.html', context)
 
@@ -913,8 +1040,9 @@ def login_view(request):
             else:
                 ok, message = verify_user(email, password, remember)
                 if ok:
+                    from django.shortcuts import redirect
                     request.session['user_email'] = email.lower()
-                    context['success'] = message
+                    return redirect('inicio')
                 else:
                     context['error'] = message
 

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MotoVerse — Las motocicletas más icónicas de GTA Online. Wiki, comparativas y próximamente.">
+  <meta name="description" content="MotoVerse — Las motocicletas más icónicas de GTA Online. Wiki y comparativas.">
   <title>{% block title %}MotoVerse GTA{% endblock %}</title>
 
   <!-- Fuentes (Google Fonts) -->
@@ -78,14 +78,6 @@
       <li class="navbar__item">
         <a href="{% url 'offroad' %}" class="navbar__link">
           <i class="ri-roadster-line"></i> Offroad
-        </a>
-      </li>
-
-      <!-- Auto verse -->
-      <li class="navbar__item">
-        <a href="{% url 'preventa' %}" class="navbar__link">
-          <i class="ri-car-line"></i> Auto verse
-          <span class="badge badge--gold" style="margin-left:.3rem;">PRONTO</span>
         </a>
       </li>
 
@@ -177,7 +169,6 @@
         <div class="footer__heading">Empresa</div>
         <ul class="footer__links">
           <li><a href="{% url 'vision' %}">Nuestra Visión</a></li>
-          <li><a href="{% url 'preventa' %}">Próximamente</a></li>
         </ul>
       </div>
 

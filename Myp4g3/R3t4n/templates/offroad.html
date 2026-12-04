@@ -109,7 +109,112 @@
       </button>
     </div>
 
+    {% if request.session.user_email %}
+    <details style="margin-bottom:2rem;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius);padding:1.25rem 1.5rem;">
+      <summary style="cursor:pointer;font-family:var(--font-title);color:var(--color-primary);font-size:1rem;letter-spacing:.05em;text-transform:uppercase;">
+        + Agregar vehículo Offroad
+      </summary>
+      <form method="post" action="{% url 'offroad' %}" style="margin-top:1.25rem;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+        {% csrf_token %}
+        <div style="display:flex;flex-direction:column;gap:.35rem;">
+          <label for="off-nombre" style="font-size:.85rem;color:var(--color-muted);">Nombre *</label>
+          <input type="text" id="off-nombre" name="nombre" required placeholder="Ej. Vagrant" style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.35rem;">
+          <label for="off-cat" style="font-size:.85rem;color:var(--color-muted);">Categoría</label>
+          <input type="text" id="off-cat" name="categoria" placeholder="Ej. Buggy / Offroad" style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.35rem;">
+          <label for="off-vel" style="font-size:.85rem;color:var(--color-muted);">Velocidad (km/h)</label>
+          <input type="text" id="off-vel" name="velocidad" placeholder="Ej. 145 km/h" style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.35rem;">
+          <label for="off-man" style="font-size:.85rem;color:var(--color-muted);">Manejo (0-100)</label>
+          <input type="text" id="off-man" name="manejo" placeholder="Ej. 85" style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.35rem;">
+          <label for="off-precio" style="font-size:.85rem;color:var(--color-muted);">Precio</label>
+          <input type="text" id="off-precio" name="precio" placeholder="Ej. $1,660,500" style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.35rem;grid-column:1/-1;">
+          <label for="off-desc" style="font-size:.85rem;color:var(--color-muted);">Descripción *</label>
+          <textarea id="off-desc" name="descripcion" rows="2" required placeholder="Descripción del vehículo offroad..." style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);"></textarea>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.35rem;grid-column:1/-1;">
+          <label for="off-car" style="font-size:.85rem;color:var(--color-muted);">Características</label>
+          <input type="text" id="off-car" name="caracteristicas" placeholder="Ej. Suspensión reforzada, jaula antivuelco..." style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);">
+        </div>
+        <div style="grid-column:1/-1;">
+          <button type="submit" class="btn btn--primary">Guardar vehículo</button>
+        </div>
+      </form>
+    </details>
+    {% endif %}
+
     <div class="bikes-grid">
+
+      {% for v in custom_offroad %}
+      <div class="bike-card reveal" data-speed="{{ v.speed_num }}" data-brand="Comunidad">
+        <div class="bike-card__img-placeholder">🏜️</div>
+        <div class="bike-card__body">
+          <div class="bike-card__category">{{ v.categoria }}</div>
+          <div class="bike-card__name">{{ v.nombre }}</div>
+          <p style="color:var(--color-muted);font-size:.88rem;margin-top:.5rem;">{{ v.descripcion }}</p>
+          {% if v.caracteristicas %}
+          <p style="color:var(--color-primary);font-size:.82rem;margin-top:.4rem;">{{ v.caracteristicas }}</p>
+          {% endif %}
+          <div class="bike-card__stats">
+            <div class="stat">
+              <span class="stat__label">Velocidad</span>
+              <span class="stat__value">{{ v.velocidad }}</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Manejo</span>
+              <span class="stat__value">{{ v.manejo }}</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Precio</span>
+              <span class="stat__value">{{ v.precio }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="bike-card__footer" style="flex-direction:column;align-items:stretch;gap:.5rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge--gold">Comunidad</span>
+            {% if request.session.user_email %}
+            <form method="post" action="{% url 'offroad' %}" style="display:inline;">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="delete">
+              <input type="hidden" name="slug" value="{{ v.slug }}">
+              <button type="submit" onclick="return confirm('¿Eliminar el vehículo {{ v.nombre|escapejs }}?');" style="background:rgba(255,62,62,0.15);border:1px solid rgba(255,62,62,0.45);color:#ff8a8a;border-radius:6px;padding:.3rem .65rem;font-size:.78rem;cursor:pointer;">
+                Eliminar
+              </button>
+            </form>
+            {% endif %}
+          </div>
+          {% if request.session.user_email %}
+          <details>
+            <summary style="cursor:pointer;background:rgba(230,200,75,0.12);border:1px solid rgba(230,200,75,0.4);color:var(--color-primary);border-radius:6px;padding:.3rem .65rem;font-size:.78rem;text-align:center;">
+              Editar
+            </summary>
+            <form method="post" action="{% url 'offroad' %}" style="margin-top:.5rem;display:grid;gap:.5rem;">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="edit">
+              <input type="hidden" name="slug" value="{{ v.slug }}">
+              <input type="text" name="nombre" value="{{ v.nombre }}" required placeholder="Nombre" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">
+              <input type="text" name="categoria" value="{{ v.categoria }}" placeholder="Categoría" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">
+              <input type="text" name="velocidad" value="{{ v.velocidad }}" placeholder="Velocidad" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">
+              <input type="text" name="manejo" value="{{ v.manejo }}" placeholder="Manejo" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">
+              <input type="text" name="precio" value="{{ v.precio }}" placeholder="Precio" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">
+              <input type="text" name="caracteristicas" value="{{ v.caracteristicas }}" placeholder="Características" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">
+              <textarea name="descripcion" rows="2" required placeholder="Descripción" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">{{ v.descripcion }}</textarea>
+              <button type="submit" class="btn btn--primary" style="padding:.4rem .8rem;font-size:.8rem;">Guardar cambios</button>
+            </form>
+          </details>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
 
       <!-- Nagasaki Outlaw -->
       <a href="{% url 'moto_detalle' 'outlaw' %}" class="bike-card reveal">

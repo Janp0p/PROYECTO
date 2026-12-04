@@ -66,6 +66,52 @@
       </button>
     </div>
 
+    {% if request.session.user_email %}
+    <details style="margin-bottom:2rem;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius);padding:1.25rem 1.5rem;">
+      <summary style="cursor:pointer;font-family:var(--font-title);color:var(--color-primary);font-size:1rem;letter-spacing:.05em;text-transform:uppercase;">
+        + Agregar vehículo a {{ marca.nombre }}
+      </summary>
+      <form method="post" action="{% url 'marca_detalle' marca.slug %}" style="margin-top:1.25rem;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+        {% csrf_token %}
+        <div style="display:flex;flex-direction:column;gap:.35rem;">
+          <label for="moto-nombre" style="font-size:.85rem;color:var(--color-muted);">Nombre *</label>
+          <input type="text" id="moto-nombre" name="nombre" required placeholder="Ej. Deveste Eight" style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.35rem;">
+          <label for="moto-cat" style="font-size:.85rem;color:var(--color-muted);">Categoría</label>
+          <input type="text" id="moto-cat" name="categoria" placeholder="Ej. Supersport" style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.35rem;">
+          <label for="moto-vel" style="font-size:.85rem;color:var(--color-muted);">Velocidad (km/h)</label>
+          <input type="text" id="moto-vel" name="velocidad" placeholder="Ej. 205 km/h" style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.35rem;">
+          <label for="moto-man" style="font-size:.85rem;color:var(--color-muted);">Manejo (0-100)</label>
+          <input type="text" id="moto-man" name="manejo" placeholder="Ej. 88" style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.35rem;">
+          <label for="moto-ace" style="font-size:.85rem;color:var(--color-muted);">Aceleración (0-100)</label>
+          <input type="text" id="moto-ace" name="aceleracion" placeholder="Ej. 90" style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.35rem;">
+          <label for="moto-precio" style="font-size:.85rem;color:var(--color-muted);">Precio</label>
+          <input type="text" id="moto-precio" name="precio" placeholder="Ej. $950,000" style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.35rem;grid-column:1/-1;">
+          <label for="moto-desc" style="font-size:.85rem;color:var(--color-muted);">Descripción *</label>
+          <textarea id="moto-desc" name="descripcion" rows="2" required placeholder="Descripción del vehículo..." style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);"></textarea>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.35rem;grid-column:1/-1;">
+          <label for="moto-car" style="font-size:.85rem;color:var(--color-muted);">Características</label>
+          <input type="text" id="moto-car" name="caracteristicas" placeholder="Ej. Turbo, tracción total, frenos ABS..." style="padding:.6rem .8rem;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);">
+        </div>
+        <div style="grid-column:1/-1;">
+          <button type="submit" class="btn btn--primary">Guardar vehículo</button>
+        </div>
+      </form>
+    </details>
+    {% endif %}
+
     <div class="bikes-grid">
       {% for moto in motos %}
       <a href="{% url 'moto_detalle' moto.slug %}" class="bike-card reveal" data-speed="{{ moto.velocidad_kmh|default:moto.velocidad }}" data-store="{{ moto.disponible_en|default:'' }}">
@@ -104,6 +150,37 @@
           <span style="color:var(--color-primary);font-size:.85rem;">Ver detalles →</span>
         </div>
       </a>
+      {% if moto.is_custom and request.session.user_email %}
+      <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:-.5rem;margin-bottom:1rem;">
+        <details style="flex:1;">
+          <summary style="cursor:pointer;background:rgba(230,200,75,0.12);border:1px solid rgba(230,200,75,0.4);color:var(--color-primary);border-radius:6px;padding:.35rem .7rem;font-size:.8rem;text-align:center;">
+            Editar
+          </summary>
+          <form method="post" action="{% url 'marca_detalle' marca.slug %}" style="margin-top:.5rem;display:grid;gap:.5rem;background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px;padding:.75rem;">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="edit_moto">
+            <input type="hidden" name="moto_slug" value="{{ moto.slug }}">
+            <input type="text" name="nombre" value="{{ moto.nombre }}" required placeholder="Nombre" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">
+            <input type="text" name="categoria" value="{{ moto.categoria }}" placeholder="Categoría" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">
+            <input type="text" name="velocidad" value="{{ moto.velocidad }}" placeholder="Velocidad" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">
+            <input type="text" name="manejo" value="{{ moto.manejo }}" placeholder="Manejo" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">
+            <input type="text" name="aceleracion" value="{{ moto.aceleracion }}" placeholder="Aceleración" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">
+            <input type="text" name="precio" value="{{ moto.precio }}" placeholder="Precio" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">
+            <input type="text" name="caracteristicas" value="{{ moto.caracteristicas }}" placeholder="Características" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">
+            <textarea name="descripcion" rows="2" required placeholder="Descripción" style="padding:.4rem .6rem;border-radius:6px;border:1px solid var(--color-border);background:var(--color-surface2);color:var(--color-text);font-size:.85rem;">{{ moto.descripcion }}</textarea>
+            <button type="submit" class="btn btn--primary" style="padding:.4rem .8rem;font-size:.8rem;">Guardar cambios</button>
+          </form>
+        </details>
+        <form method="post" action="{% url 'marca_detalle' marca.slug %}" style="display:inline;">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="delete_moto">
+          <input type="hidden" name="moto_slug" value="{{ moto.slug }}">
+          <button type="submit" onclick="return confirm('¿Eliminar el vehículo {{ moto.nombre|escapejs }}?');" style="background:rgba(255,62,62,0.15);border:1px solid rgba(255,62,62,0.45);color:#ff8a8a;border-radius:6px;padding:.35rem .7rem;font-size:.8rem;cursor:pointer;">
+            Eliminar
+          </button>
+        </form>
+      </div>
+      {% endif %}
       {% empty %}
       <p style="color:var(--color-muted);grid-column:1/-1;text-align:center;padding:2rem;">
         No hay motos registradas para esta marca aún. Vuelve pronto.
