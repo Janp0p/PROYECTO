@@ -150,8 +150,9 @@
           <span style="color:var(--color-primary);font-size:.85rem;">Ver detalles →</span>
         </div>
       </a>
-      {% if moto.is_custom and request.session.user_email %}
+      {% if request.session.user_email %}
       <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:-.5rem;margin-bottom:1rem;">
+        {% if moto.is_custom %}
         <details style="flex:1;">
           <summary style="cursor:pointer;background:rgba(230,200,75,0.12);border:1px solid rgba(230,200,75,0.4);color:var(--color-primary);border-radius:6px;padding:.35rem .7rem;font-size:.8rem;text-align:center;">
             Editar
@@ -171,6 +172,7 @@
             <button type="submit" class="btn btn--primary" style="padding:.4rem .8rem;font-size:.8rem;">Guardar cambios</button>
           </form>
         </details>
+        {% endif %}
         <form method="post" action="{% url 'marca_detalle' marca.slug %}" style="display:inline;">
           {% csrf_token %}
           <input type="hidden" name="action" value="delete_moto">

@@ -28,9 +28,19 @@
 <section class="section">
   <div class="container">
 
-    <h2 class="section__title" style="font-size:1.5rem;margin-bottom:2rem;">
-      <span class="highlight">⚡</span> Hakuchou Drag vs. Kawasaki Ninja H2R
-    </h2>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;">
+      <h2 id="compare-title" class="section__title" style="font-size:1.5rem;margin-bottom:0;">
+        <span class="highlight">⚡</span> Hakuchou Drag vs. Kawasaki Ninja H2R
+      </h2>
+      <button id="btn-clear-compare" type="button"
+              style="display:inline-flex;align-items:center;gap:.45rem;padding:.5rem 1rem;
+                     background:var(--color-surface2);border:1px solid var(--color-border);
+                     color:var(--color-muted);border-radius:var(--radius);cursor:pointer;
+                     font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;
+                     transition:all .2s;">
+        <i class="ri-close-circle-line"></i> Limpiar
+      </button>
+    </div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:3rem;flex-wrap:wrap;">
 
@@ -39,23 +49,23 @@
                   border-radius:var(--radius);padding:1.5rem;text-align:center;">
         <div class="offroad-tag">GTA Online</div>
         <div style="font-size:4rem;margin:1rem 0;">🏍️</div>
-        <h3 style="font-family:var(--font-title);font-size:1.2rem;font-weight:700;
+        <h3 id="gta-name" style="font-family:var(--font-title);font-size:1.2rem;font-weight:700;
                    text-transform:uppercase;color:var(--color-primary);">Western Hakuchou Drag</h3>
         <div class="speed-bar" style="margin-top:1.2rem;text-align:left;">
           <div class="speed-bar__item">
             <span class="speed-bar__label">Velocidad</span>
-            <div class="speed-bar__track"><div class="speed-bar__fill" data-speed="100"></div></div>
-            <span class="speed-bar__value">100</span>
+            <div class="speed-bar__track"><div id="gta-speed-fill" class="speed-bar__fill" data-speed="100"></div></div>
+            <span id="gta-speed-val" class="speed-bar__value">100</span>
           </div>
           <div class="speed-bar__item">
             <span class="speed-bar__label">Aceler.</span>
-            <div class="speed-bar__track"><div class="speed-bar__fill" data-speed="88"></div></div>
-            <span class="speed-bar__value">88</span>
+            <div class="speed-bar__track"><div id="gta-accel-fill" class="speed-bar__fill" data-speed="88"></div></div>
+            <span id="gta-accel-val" class="speed-bar__value">88</span>
           </div>
           <div class="speed-bar__item">
             <span class="speed-bar__label">Manejo</span>
-            <div class="speed-bar__track"><div class="speed-bar__fill" data-speed="72"></div></div>
-            <span class="speed-bar__value">72</span>
+            <div class="speed-bar__track"><div id="gta-handling-fill" class="speed-bar__fill" data-speed="72"></div></div>
+            <span id="gta-handling-val" class="speed-bar__value">72</span>
           </div>
         </div>
       </div>
@@ -68,23 +78,23 @@
                     font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
                     border-radius:3px;margin-bottom:.6rem;">Vida Real</div>
         <div style="font-size:4rem;margin:1rem 0;">🏎️</div>
-        <h3 style="font-family:var(--font-title);font-size:1.2rem;font-weight:700;
+        <h3 id="real-name" style="font-family:var(--font-title);font-size:1.2rem;font-weight:700;
                    text-transform:uppercase;color:var(--color-muted);">Kawasaki Ninja H2R</h3>
         <div class="speed-bar" style="margin-top:1.2rem;text-align:left;">
           <div class="speed-bar__item">
             <span class="speed-bar__label">Potencia</span>
-            <div class="speed-bar__track"><div class="speed-bar__fill" data-speed="98"></div></div>
-            <span class="speed-bar__value">310 CV</span>
+            <div class="speed-bar__track"><div id="real-power-fill" class="speed-bar__fill" data-speed="98"></div></div>
+            <span id="real-power-val" class="speed-bar__value">310 CV</span>
           </div>
           <div class="speed-bar__item">
             <span class="speed-bar__label">Veloc. máx</span>
-            <div class="speed-bar__track"><div class="speed-bar__fill" data-speed="95"></div></div>
-            <span class="speed-bar__value">400 km/h</span>
+            <div class="speed-bar__track"><div id="real-top-fill" class="speed-bar__fill" data-speed="95"></div></div>
+            <span id="real-top-val" class="speed-bar__value">400 km/h</span>
           </div>
           <div class="speed-bar__item">
             <span class="speed-bar__label">Peso</span>
-            <div class="speed-bar__track"><div class="speed-bar__fill" data-speed="55"></div></div>
-            <span class="speed-bar__value">216 kg</span>
+            <div class="speed-bar__track"><div id="real-weight-fill" class="speed-bar__fill" data-speed="55"></div></div>
+            <span id="real-weight-val" class="speed-bar__value">216 kg</span>
           </div>
         </div>
       </div>
@@ -194,6 +204,20 @@
             <td><span class="badge badge--red">Ficticia</span></td>
           </tr>
 
+          {% for moto in motos_db %}
+          <tr data-db="true"
+              data-gta-full="{{ moto.marca_nombre }} {{ moto.nombre }}"
+              data-speed="{{ moto.velocidad }}"
+              data-accel="{{ moto.aceleracion }}"
+              data-handling="{{ moto.manejo }}"
+              data-kmh="{{ moto.velocidad }}">
+            <td><strong>{{ moto.nombre }}</strong></td>
+            <td class="winner">{{ moto.marca_nombre }} (GTA)</td>
+            <td>Modelo agregado ({{ moto.categoria }})</td>
+            <td><span class="badge badge--muted">SQLite</span></td>
+          </tr>
+          {% endfor %}
+
         </tbody>
       </table>
     </div>
@@ -210,8 +234,264 @@
       </p>
     </div>
 
+    <!-- Comentarios -->
+    <div style="margin-top:3rem;">
+      <div class="section__header" style="margin-bottom:1.5rem;">
+        <h2 class="section__title" style="font-size:1.4rem;">
+          Comentarios <span class="highlight">de la comunidad</span>
+        </h2>
+      </div>
+
+      {% if request.session.user_email %}
+      <form method="post" action="{% url 'comparacion' %}"
+            style="background:var(--color-surface2);border:1px solid var(--color-border);
+                   border-radius:var(--radius);padding:1.25rem;margin-bottom:1.5rem;">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_comment">
+        <div style="font-size:.82rem;color:var(--color-muted);margin-bottom:.6rem;">
+          Comentando como <strong style="color:var(--color-primary);">{{ request.session.user_email }}</strong>
+        </div>
+        <textarea name="comentario" rows="3" required placeholder="Escribe tu comentario sobre las comparativas..."
+                  style="width:100%;padding:.75rem;border-radius:8px;border:1px solid var(--color-border);
+                         background:var(--color-surface);color:var(--color-text);resize:vertical;margin-bottom:.75rem;"></textarea>
+        <button type="submit" class="btn btn--primary" style="padding:.55rem 1.2rem;font-size:.85rem;">
+          Publicar comentario
+        </button>
+      </form>
+      {% else %}
+      <div style="background:var(--color-surface2);border:1px solid var(--color-border);
+                  border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1.5rem;color:var(--color-muted);font-size:.9rem;">
+        <a href="{% url 'login' %}" style="color:var(--color-primary);font-weight:600;">Inicia sesión</a> para escribir, editar o borrar tus comentarios.
+      </div>
+      {% endif %}
+
+      <div style="display:grid;gap:1rem;">
+        {% for c in comentarios %}
+        <div style="background:var(--color-surface2);border:1px solid var(--color-border);
+                    border-radius:var(--radius);padding:1.1rem 1.25rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem;">
+            <span style="color:var(--color-primary);font-weight:600;font-size:.88rem;">
+              <i class="ri-user-line"></i> {{ c.user_email }}
+            </span>
+            <span style="color:var(--color-muted);font-size:.78rem;">{{ c.created_at }}</span>
+          </div>
+          <p style="color:var(--color-text);font-size:.94rem;line-height:1.6;margin:0;white-space:pre-line;">{{ c.comentario }}</p>
+
+          {% if request.session.user_email == c.user_email %}
+          <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.85rem;">
+            <details style="flex:1;min-width:220px;">
+              <summary style="cursor:pointer;display:inline-block;background:rgba(230,200,75,0.12);
+                              border:1px solid rgba(230,200,75,0.4);color:var(--color-primary);
+                              border-radius:6px;padding:.3rem .7rem;font-size:.78rem;">
+                Editar
+              </summary>
+              <form method="post" action="{% url 'comparacion' %}" style="margin-top:.6rem;display:grid;gap:.5rem;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="edit_comment">
+                <input type="hidden" name="comment_id" value="{{ c.id }}">
+                <textarea name="comentario" rows="2" required
+                          style="width:100%;padding:.55rem;border-radius:6px;border:1px solid var(--color-border);
+                                 background:var(--color-surface);color:var(--color-text);font-size:.86rem;">{{ c.comentario }}</textarea>
+                <button type="submit" class="btn btn--primary" style="padding:.35rem .8rem;font-size:.78rem;justify-self:start;">
+                  Guardar cambios
+                </button>
+              </form>
+            </details>
+            <form method="post" action="{% url 'comparacion' %}" style="display:inline;">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="delete_comment">
+              <input type="hidden" name="comment_id" value="{{ c.id }}">
+              <button type="submit" onclick="return confirm('¿Eliminar este comentario?');"
+                      style="background:rgba(255,62,62,0.15);border:1px solid rgba(255,62,62,0.45);
+                             color:#ff8a8a;border-radius:6px;padding:.3rem .7rem;font-size:.78rem;cursor:pointer;">
+                Borrar
+              </button>
+            </form>
+          </div>
+          {% endif %}
+        </div>
+        {% empty %}
+        <p style="color:var(--color-muted);font-size:.9rem;">Aún no hay comentarios. ¡Sé el primero en opinar!</p>
+        {% endfor %}
+      </div>
+    </div>
+
   </div>
 </section>
+
+<style>
+  .comparison-table tbody tr {
+    cursor: pointer;
+    transition: background-color .2s ease;
+  }
+  .comparison-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, .04);
+  }
+  .comparison-table tbody tr.comparison-row--selected {
+    background-color: rgba(var(--color-primary-rgb, 255, 193, 7), .12);
+    outline: 1px solid var(--color-primary);
+  }
+  #btn-clear-compare:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const bikeStats = {
+    "Hakuchou Drag": {
+      gtaFull: "Western Hakuchou Drag",
+      gta: { speed: 100, accel: 88, handling: 72 },
+      realName: "Kawasaki Ninja H2R",
+      real: { powerPct: 98, powerVal: "310 CV", topPct: 95, topVal: "400 km/h", weightPct: 55, weightVal: "216 kg" }
+    },
+    "Bati 801": {
+      gtaFull: "Pegassi Bati 801",
+      gta: { speed: 92, accel: 86, handling: 84 },
+      realName: "Ducati 1199 Panigale",
+      real: { powerPct: 80, powerVal: "195 CV", topPct: 82, topVal: "299 km/h", weightPct: 68, weightVal: "164 kg" }
+    },
+    "Bati 801RR": {
+      gtaFull: "Pegassi Bati 801RR",
+      gta: { speed: 93, accel: 88, handling: 85 },
+      realName: "Ducati 1199 Panigale R",
+      real: { powerPct: 82, powerVal: "202 CV", topPct: 84, topVal: "305 km/h", weightPct: 70, weightVal: "162 kg" }
+    },
+    "Hakuchou": {
+      gtaFull: "Western Hakuchou",
+      gta: { speed: 94, accel: 84, handling: 76 },
+      realName: "Suzuki Hayabusa",
+      real: { powerPct: 78, powerVal: "190 CV", topPct: 85, topVal: "312 km/h", weightPct: 48, weightVal: "266 kg" }
+    },
+    "Shotaro": {
+      gtaFull: "Nagasaki Shotaro",
+      gta: { speed: 91, accel: 92, handling: 94 },
+      realName: "Moto de TRON (Ficticia)",
+      real: { powerPct: 0, powerVal: "N/A", topPct: 0, topVal: "N/A", weightPct: 0, weightVal: "N/A" }
+    },
+    "Daemon": {
+      gtaFull: "Western Daemon",
+      gta: { speed: 74, accel: 68, handling: 64 },
+      realName: "Harley-Davidson V-Rod",
+      real: { powerPct: 52, powerVal: "122 CV", topPct: 58, topVal: "210 km/h", weightPct: 40, weightVal: "289 kg" }
+    },
+    "PCJ 600": {
+      gtaFull: "Shitzu PCJ 600",
+      gta: { speed: 80, accel: 76, handling: 78 },
+      realName: "Honda CBR600F / Yamaha R6",
+      real: { powerPct: 55, powerVal: "118 CV", topPct: 68, topVal: "260 km/h", weightPct: 64, weightVal: "189 kg" }
+    },
+    "Sanchez": {
+      gtaFull: "Maibatsu Sanchez",
+      gta: { speed: 72, accel: 78, handling: 88 },
+      realName: "Honda XR650 / Yamaha WR450F",
+      real: { powerPct: 35, powerVal: "61 CV", topPct: 42, topVal: "160 km/h", weightPct: 85, weightVal: "119 kg" }
+    },
+    "Zombie Chopper": {
+      gtaFull: "Western Zombie Chopper",
+      gta: { speed: 70, accel: 65, handling: 60 },
+      realName: "Indian Scout / Harley Softail",
+      real: { powerPct: 45, powerVal: "100 CV", topPct: 52, topVal: "190 km/h", weightPct: 42, weightVal: "255 kg" }
+    },
+    "Vindicator": {
+      gtaFull: "Dinka Vindicator",
+      gta: { speed: 86, accel: 82, handling: 79 },
+      realName: "BMW S1000RR / Honda CBR1000RR",
+      real: { powerPct: 84, powerVal: "205 CV", topPct: 83, topVal: "303 km/h", weightPct: 62, weightVal: "197 kg" }
+    },
+    "Deathbike": {
+      gtaFull: "Western Deathbike",
+      gta: { speed: 96, accel: 94, handling: 75 },
+      realName: "Sin equivalente real (Arena War)",
+      real: { powerPct: 0, powerVal: "N/A", topPct: 0, topVal: "N/A", weightPct: 0, weightVal: "N/A" }
+    },
+    "Oppressor MK II": {
+      gtaFull: "Pegassi Oppressor MK II",
+      gta: { speed: 95, accel: 98, handling: 96 },
+      realName: "Sin equivalente (moto voladora)",
+      real: { powerPct: 0, powerVal: "N/A", topPct: 0, topVal: "N/A", weightPct: 0, weightVal: "N/A" }
+    }
+  };
+
+  const titleEl = document.getElementById("compare-title");
+  const gtaNameEl = document.getElementById("gta-name");
+  const realNameEl = document.getElementById("real-name");
+  const clearBtn = document.getElementById("btn-clear-compare");
+  const rows = document.querySelectorAll(".comparison-table tbody tr");
+
+  function setBar(fillId, valId, pct, text) {
+    const fill = document.getElementById(fillId);
+    const val = document.getElementById(valId);
+    if (fill) {
+      fill.dataset.speed = pct;
+      fill.style.width = pct + "%";
+    }
+    if (val) {
+      val.textContent = text;
+    }
+  }
+
+  function selectBike(row) {
+    const bikeKey = row.querySelector("td strong")?.textContent.trim();
+    let data = bikeStats[bikeKey];
+
+    if (!data && row.dataset.db === "true") {
+      const kmh = row.dataset.kmh ? `${row.dataset.kmh} km/h` : "N/A";
+      data = {
+        gtaFull: row.dataset.gtaFull || bikeKey,
+        gta: {
+          speed: Number(row.dataset.speed) || 0,
+          accel: Number(row.dataset.accel) || 0,
+          handling: Number(row.dataset.handling) || 0
+        },
+        realName: "Sin equivalente registrado",
+        real: { powerPct: 0, powerVal: "N/A", topPct: 0, topVal: kmh, weightPct: 0, weightVal: "N/A" }
+      };
+    }
+
+    if (!data) return;
+
+    rows.forEach(r => r.classList.remove("comparison-row--selected"));
+    row.classList.add("comparison-row--selected");
+
+    titleEl.innerHTML = `<span class="highlight">⚡</span> ${bikeKey} vs. ${data.realName}`;
+    gtaNameEl.textContent = data.gtaFull;
+    realNameEl.textContent = data.realName;
+
+    setBar("gta-speed-fill", "gta-speed-val", data.gta.speed, data.gta.speed);
+    setBar("gta-accel-fill", "gta-accel-val", data.gta.accel, data.gta.accel);
+    setBar("gta-handling-fill", "gta-handling-val", data.gta.handling, data.gta.handling);
+
+    setBar("real-power-fill", "real-power-val", data.real.powerPct, data.real.powerVal);
+    setBar("real-top-fill", "real-top-val", data.real.topPct, data.real.topVal);
+    setBar("real-weight-fill", "real-weight-val", data.real.weightPct, data.real.weightVal);
+  }
+
+  function clearComparison() {
+    rows.forEach(r => r.classList.remove("comparison-row--selected"));
+    titleEl.innerHTML = `<span class="highlight">⚡</span> Selecciona una moto de la tabla`;
+    gtaNameEl.textContent = "—";
+    realNameEl.textContent = "—";
+
+    setBar("gta-speed-fill", "gta-speed-val", 0, "—");
+    setBar("gta-accel-fill", "gta-accel-val", 0, "—");
+    setBar("gta-handling-fill", "gta-handling-val", 0, "—");
+
+    setBar("real-power-fill", "real-power-val", 0, "—");
+    setBar("real-top-fill", "real-top-val", 0, "—");
+    setBar("real-weight-fill", "real-weight-val", 0, "—");
+  }
+
+  rows.forEach(row => {
+    row.addEventListener("click", () => selectBike(row));
+  });
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", clearComparison);
+  }
+});
+</script>
 
 {% endblock %}
 

@@ -720,15 +720,18 @@ def get_marca(slug):
 
 def get_moto(slug):
     """Retorna datos de una moto dado su slug. Retorna None si no existe."""
-    from .db_sqlite import get_custom_moto
+    from .db_sqlite import get_custom_moto, get_deleted_moto_slugs
+    if slug in get_deleted_moto_slugs():
+        return get_custom_moto(slug)
     return MOTOS_DATA.get(slug) or get_custom_moto(slug)
 
 
 def get_motos_de_marca(marca_slug):
     """Retorna lista de motos que pertenecen a la marca indicada."""
-    from .db_sqlite import get_custom_motos_by_marca
+    from .db_sqlite import get_custom_motos_by_marca, get_deleted_moto_slugs
+    deleted = get_deleted_moto_slugs()
     slugs = MARCA_MOTOS.get(marca_slug, [])
-    base_motos = [MOTOS_DATA[s] for s in slugs if s in MOTOS_DATA]
+    base_motos = [MOTOS_DATA[s] for s in slugs if s in MOTOS_DATA and s not in deleted]
     return base_motos + get_custom_motos_by_marca(marca_slug)
 
 
@@ -818,6 +821,9 @@ def marca_detalle(request, slug):
             moto_slug = request.POST.get('moto_slug', '').strip()
             if moto_slug:
                 delete_custom_moto(moto_slug)
+                if moto_slug in MOTOS_DATA:
+                    from .db_sqlite import mark_moto_deleted
+                    mark_moto_deleted(moto_slug)
             return redirect('marca_detalle', slug=slug)
         if action == 'edit_moto':
             moto_slug = request.POST.get('moto_slug', '').strip()
@@ -977,8 +983,42 @@ def comparacion(request):
     Template: templates/comparacion.html
     URL: /comparacion/
     """
+    from django.shortcuts import redirect
+    from .db_sqlite import (
+        add_comparacion_comentario,
+        delete_comparacion_comentario,
+        get_all_custom_motos,
+        get_comparacion_comentarios,
+        update_comparacion_comentario,
+    )
+
+    user_email = request.session.get('user_email')
+    if request.method == 'POST' and user_email:
+        action = request.POST.get('action', 'add_comment')
+        if action == 'add_comment':
+            comentario = request.POST.get('comentario', '').strip()
+            if comentario:
+                add_comparacion_comentario(user_email, comentario)
+        elif action == 'edit_comment':
+            comment_id = request.POST.get('comment_id', '').strip()
+            comentario = request.POST.get('comentario', '').strip()
+            if comment_id.isdigit() and comentario:
+                update_comparacion_comentario(int(comment_id), user_email, comentario)
+        elif action == 'delete_comment':
+            comment_id = request.POST.get('comment_id', '').strip()
+            if comment_id.isdigit():
+                delete_comparacion_comentario(int(comment_id), user_email)
+        return redirect('comparacion')
+
+    motos_db = get_all_custom_motos()
+    for m in motos_db:
+        if not m.get('marca_nombre'):
+            base_marca = MARCAS_DATA.get(m.get('marca_slug', ''))
+            m['marca_nombre'] = base_marca['nombre'] if base_marca else m.get('marca_slug', '').title()
     context = {
         'page_title': 'Comparación',
+        'motos_db': motos_db,
+        'comentarios': get_comparacion_comentarios(),
     }
     return render(request, 'comparacion.html', context)
 

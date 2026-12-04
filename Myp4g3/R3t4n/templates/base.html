@@ -19,6 +19,22 @@
   <link rel="stylesheet" href="{% static 'css/styles.css' %}">
   <link rel="stylesheet" href="{% static 'css/animations.css' %}">
 
+  <style>
+    html {
+      font-size: 100%;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+    img, svg, video {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+
   {% block extra_css %}{% endblock %}
 </head>
 <body>

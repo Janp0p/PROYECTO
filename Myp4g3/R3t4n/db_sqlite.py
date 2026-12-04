@@ -96,6 +96,25 @@ def init_db():
             )
             """
         )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS deleted_motos (
+                slug TEXT PRIMARY KEY,
+                deleted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+            """
+        )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS comparacion_comentarios (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_email TEXT NOT NULL,
+                comentario TEXT NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+            """
+        )
         conn.commit()
 
 
@@ -280,6 +299,87 @@ def get_custom_marca(slug: str) -> dict | None:
     with get_connection() as conn:
         row = conn.execute("SELECT * FROM custom_marcas WHERE slug = ?", (slug,)).fetchone()
         return dict(row) if row else None
+
+
+def get_all_custom_motos() -> list[dict]:
+    """Retorna todas las motos personalizadas de SQLite."""
+    init_db()
+    with get_connection() as conn:
+        rows = conn.execute(
+            """
+            SELECT m.*, cm.nombre AS marca_nombre
+            FROM custom_motos m
+            LEFT JOIN custom_marcas cm ON cm.slug = m.marca_slug
+            ORDER BY m.id DESC
+            """
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+
+def mark_moto_deleted(slug: str) -> None:
+    """Registra una moto base como eliminada en SQLite."""
+    init_db()
+    with get_connection() as conn:
+        conn.execute(
+            "INSERT OR IGNORE INTO deleted_motos (slug) VALUES (?)",
+            (slug.strip(),),
+        )
+        conn.commit()
+
+
+def get_deleted_moto_slugs() -> set[str]:
+    """Retorna el conjunto de slugs de motos base eliminadas en SQLite."""
+    init_db()
+    with get_connection() as conn:
+        rows = conn.execute("SELECT slug FROM deleted_motos").fetchall()
+        return {r["slug"] for r in rows}
+
+
+def get_comparacion_comentarios() -> list[dict]:
+    """Retorna todos los comentarios de comparación ordenados del más reciente al más antiguo."""
+    init_db()
+    with get_connection() as conn:
+        rows = conn.execute(
+            "SELECT id, user_email, comentario, created_at, updated_at FROM comparacion_comentarios ORDER BY id DESC"
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+
+def add_comparacion_comentario(user_email: str, comentario: str) -> None:
+    """Agrega un nuevo comentario en la página de comparación."""
+    init_db()
+    with get_connection() as conn:
+        conn.execute(
+            "INSERT INTO comparacion_comentarios (user_email, comentario) VALUES (?, ?)",
+            (user_email.strip().lower(), comentario.strip()),
+        )
+        conn.commit()
+
+
+def update_comparacion_comentario(comment_id: int, user_email: str, comentario: str) -> None:
+    """Actualiza un comentario existente si pertenece al usuario."""
+    init_db()
+    with get_connection() as conn:
+        conn.execute(
+            """
+            UPDATE comparacion_comentarios
+            SET comentario = ?, updated_at = CURRENT_TIMESTAMP
+            WHERE id = ? AND user_email = ?
+            """,
+            (comentario.strip(), comment_id, user_email.strip().lower()),
+        )
+        conn.commit()
+
+
+def delete_comparacion_comentario(comment_id: int, user_email: str) -> None:
+    """Elimina un comentario si pertenece al usuario."""
+    init_db()
+    with get_connection() as conn:
+        conn.execute(
+            "DELETE FROM comparacion_comentarios WHERE id = ? AND user_email = ?",
+            (comment_id, user_email.strip().lower()),
+        )
+        conn.commit()
 
 
 def add_custom_moto(
